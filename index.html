@@ -923,8 +923,8 @@ function LO(k,id){const key=k+id;if(LOC[key])return LOC[key];const a=ATL[k],i=LO
 /* ===== 얼굴 · 카드 ===== */
 const IMG={};
 function loadImg(n){return new Promise(r=>{const i=new Image();i.onload=()=>{IMG[n]=i;r()};i.onerror=()=>r();i.src=n.startsWith('lo/d_')?LO('d',n.slice(5)):'img/'+n+'.png'})}
-const FACE={};
-function faceURL(s){if(s.id==='mu')return 'img/f_mu.webp';if(s.lo)return LO('f',s.id);if(!s.img)return '';if(F16.includes(s.id))return 'img/f_'+s.id+'.webp';if(FACE[s.id])return FACE[s.id];const i=IMG[s.img];if(!i)return '';
+const MRU=new Set(['mf','mw','mg','ma','mr','me','ml','md']);const FACE={};
+function faceURL(s){if(s.id==='mu')return 'img/f_mu.webp';if(MRU.has(s.id))return 'img/hi/f_'+s.id+'.webp';if(s.lo)return LO('f',s.id);if(!s.img)return '';if(F16.includes(s.id))return 'img/f_'+s.id+'.webp';if(FACE[s.id])return FACE[s.id];const i=IMG[s.img];if(!i)return '';
   const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.imageSmoothingEnabled=false;const f=s.face||[0,0,32];x.drawImage(i,f[0],f[1],f[2],f[2],0,0,64,64);return FACE[s.id]=c.toDataURL()}
 const blur=u=>{const s=S(u);if(HI.has(s.id))return 'img/hi/l_'+s.id+'.webp';if(s.id==='ma')return 'img/bl_ma.webp';if(s.lo)return LO('l',s.id);return F16.includes(s.id)?'img/bl_'+s.id+'.webp':'img/bl_field.webp'};
 const art=u=>{const s=S(u);if(HI.has(s.id))return 'img/hi/l_'+s.id+'.webp';if(s.id==='ma')return 'img/bg_ma.webp';if(s.lo)return LO('l',s.id);if(s.id==='mm')return aw(u)?'img/bg_mm.webp':'img/prebg_mm.webp';return F16.includes(s.id)?'img/bg_'+s.id+'.webp':null};
