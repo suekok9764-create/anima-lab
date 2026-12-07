@@ -273,7 +273,11 @@ function drawNum(str,x,y,s,col){
 }
 
 const IMGN=['bg_field','u_boss','u_ifr','u_mic','u_d','u_gol','m_lv','m_lur','m_mm','m_bz','m_bp','m_st','m_as','m_hj'];
-const IM={},WH={},IL={};
+const IM={},WH={},IL={},SDI={};
+const SDL=['st','lv','lu','bz','bp','hj'];
+const wht=i=>{const o=document.createElement('canvas');o.width=i.width;o.height=i.height;const c=o.getContext('2d');c.drawImage(i,0,0);c.globalCompositeOperation='source-in';c.fillStyle='#fff';c.fillRect(0,0,o.width,o.height);return o};
+const sdLoad=id=>Promise.all(['i','a'].map(k=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='img/sd/sd_'+id+'_'+k+'.webp'}))).then(([a,b])=>{if(a&&b)SDI[id]={i:a,a:b,wi:wht(a),wa:wht(b)}});
+SDL.forEach(sdLoad);
 const load=n=>new Promise(r=>{const i=new Image();if(n.startsWith('lo/d_')){i.onload=()=>{IM[n]=i;const o=document.createElement('canvas');o.width=i.width;o.height=i.height;const c=o.getContext('2d');c.drawImage(i,0,0);c.globalCompositeOperation='source-in';c.fillStyle='#fff';c.fillRect(0,0,o.width,o.height);WH[n]=o;r()};i.onerror=()=>r();i.src=LOC('d',n.slice(5));return}i.onload=()=>{IM[n]=i;const o=document.createElement('canvas');o.width=i.width;o.height=i.height;const c=o.getContext('2d');c.drawImage(i,0,0);c.globalCompositeOperation='source-in';c.fillStyle='#fff';c.fillRect(0,0,o.width,o.height);WH[n]=o;r()};i.onerror=()=>r();i.src='img/'+n+'.png'});
 const LOID=["mf", "mw", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "u1", "u2", "u3", "u4", "u5", "u6", "u7", "u8", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "c9", "c10", "c11", "c12", "c13", "c14", "c15", "c16", "c17", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26", "c27", "c28", "c29", "c30", "c31", "c32", "c33", "c34", "c35", "c36", "c37", "c38", "c39", "c40", "c41", "c42", "c43", "c44", "c45", "c46", "c47", "c48", "u9", "u10", "u11", "u12", "u13", "u14", "u15", "u16", "u17", "u18", "u19", "u20", "u21", "u22", "u23", "u24", "u25", "u26", "u27", "u28", "u29", "u30", "u31", "u32", "u33", "u34", "u35", "u36", "u37", "u38", "u39", "u40", "u41", "u42", "u43", "u44", "u45", "u46", "u47", "u48", "u49", "u50", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18", "r19", "r20", "r21", "r22", "r23", "r24", "r25", "r26", "r27", "r28", "r29", "r30", "r31", "r32", "r33", "r34", "r35", "r36", "r37", "r38", "r39", "r40", "r41", "r42", "r43", "r44", "r45", "r46", "h2", "h3", "h4", "h5", "h6", "h7", "h9", "h10", "h11", "h12", "h13", "h14", "h15", "h16", "h17", "h18", "h19", "h20", "h21", "h22", "h23", "h24", "h25", "h26", "h27", "h28", "h29", "h30", "h31", "h32", "h33", "h34", "h35", "h36", "h37", "h38", "h39", "h40", "h41", "h42", "h43", "h44", "h45", "h46", "h47", "h48"];const LOIX={};LOID.forEach((x,i)=>LOIX[x]=i);const ATS={c:256,d:80},ATL={};
 const loadAtl=()=>Promise.all(['c','d'].map(k=>new Promise(r=>{const i=new Image();i.onload=()=>{ATL[k]=i;r()};i.onerror=()=>r();i.src='img/A_'+k+(k==='d'?'.png':'.webp')})));
@@ -449,8 +453,8 @@ async function attack(u){
   if(0){tk=mates(t).find(x=>x.role==='수호'&&!x.busy&&x.sleep<=0&&x.bind<=0&&x.guardCd<=0&&x!==t);
     if(tk){tk.busy=true;real=tk;gx=Math.max(60,Math.min(1220,t.x+(Math.sign(u.x-t.x)||1)*66));gy=t.y+4;tween(tk,'dx',gx-tk.x,170);tween(tk,'dy',gy-tk.y,170)}}
   const e=EL[u.el];
-  if(u.rng==='M'){u.sq=.86;u.rot=-u.fd*.08;await tween(u,'dx',-u.fd*12,80);u.sq=1.1;u.rot=u.fd*.16;await tween(u,'dx',u.fd*48,70);slash(gx,gy-real.h*.5,u.assn?'#e6c4ff':e.l,u.assn);impact(gx-u.fd*real.w*.18,gy-real.h*.5,u.el,false);S.stop=Math.max(S.stop,55)}
-  else{u.sq=.9;await wait(60);u.sq=1.06;await proj(u,gx,gy-real.h*.5,u.el);u.sq=1;if(real.alive){burst(real,u.el,9);impact(gx,gy-real.h*.5,u.el,false);S.stop=Math.max(S.stop,35)}}
+  if(u.rng==='M'){u.sq=.86;u.rot=-u.fd*.08;await tween(u,'dx',-u.fd*12,80);u.sq=1.1;u.poseT=T+280;u.rot=u.fd*.16;await tween(u,'dx',u.fd*48,70);slash(gx,gy-real.h*.5,u.assn?'#e6c4ff':e.l,u.assn);impact(gx-u.fd*real.w*.18,gy-real.h*.5,u.el,false);S.stop=Math.max(S.stop,55)}
+  else{u.sq=.9;await wait(60);u.sq=1.06;u.poseT=T+380;await proj(u,gx,gy-real.h*.5,u.el);u.sq=1;if(real.alive){burst(real,u.el,9);impact(gx,gy-real.h*.5,u.el,false);S.stop=Math.max(S.stop,35)}}
   let m=u.int;if(u.assn&&u.first){m*=2;u.first=false}
   if(real.alive){
     if(tk){ring(gx,gy-tk.h*.5,12,80,'#7cd0ff',320);float(gx,gy-tk.h-34,'막아냄!','#7cd0ff');S.shake=Math.max(S.shake,4)}
@@ -469,7 +473,7 @@ function bubble(u,t){const d=document.createElement('div');d.className='bub';d.t
 /* 자동 스킬: 쿨마다 알아서 나간다 (도발·수면 중에는 못 씀) */
 async function doAuto(u){
   const a=u.auto,F=foes(u),M=mates(u);u.acd=a.cd*rnd(.9,1.1);if(!F.length)return;
-  u.busy=true;bubble(u,a.n);u.flash=.5;await wait(180);
+  u.busy=true;bubble(u,a.n);u.flash=.5;u.poseT=T+650;await wait(180);
   if(!u.alive){u.busy=false;return}
   const low=l=>l.filter(x=>x.alive).sort((p,q)=>p.hp/p.max-q.hp/q.max);
   if(a.fx==='cut'){const t=u.tg&&u.tg.alive?u.tg:low(F)[0];if(t){await tween(u,'dx',u.fd*40,90);slash(t.x,t.y-t.h*.5,'#ffd84a',1);hit(u,t,1.6,{});await tween(u,'dx',0,140)}}
@@ -484,7 +488,7 @@ async function doAuto(u){
 }
 async function doUlt(u){
   u.busy=true;u.ultReq=false;u.gauge=0;u.fullT=0;const k=u.ult,feed={n:0};
-  await cutin(u,k);
+  await cutin(u,k);u.poseT=T+900;
   if(!u.alive){u.busy=false;return}
   const F=foes(u),M=mates(u),dir=u.side==='A'?1:-1,P=u.aimP||autoAim(u);u.aimP=null;
   if(k.fx==='rage'){u.rage=5;S.flash={c:'#ff3a1a',a:.25};ring(u.x,u.y-u.h*.5,12,110,'#ff5a2a',420);burst(u,'불',34);
@@ -782,21 +786,21 @@ function aura(u){const c=PERA[u.id];if(!c||!u.alive)return;const cx=Math.round(u
   for(let k=0;k<5;k++){const t=((T/1100+k*.2+u.ph)%1),sx=cx+Math.round((Math.sin(k*2.4+u.ph)*rx*.8)/4)*4;ctx.globalAlpha=u.alpha*(1-t)*.9;ctx.fillRect(sx-2,Math.round((cy-t*u.h*.55)/4)*4,4,4)}
   ctx.restore()}
 function drawUnit(u){
-  const i=IM[u.img];if(!i||u.alpha<=0.01)return;const fl=u.fd<0;
+  const sp=SDI[u.id],po=sp&&u.poseT&&T<u.poseT,i=sp?(po?sp.a:sp.i):IM[u.img],wh=sp?(po?sp.wa:sp.wi):WH[u.img],K=sp?1.3:1;if(!i||u.alpha<=0.01)return;const fl=u.fd<0;
   aura(u);
   const hop=u.moving&&u.alive?Math.round(Math.abs(Math.sin(T/85+u.ph))*7):0;
   const mv=Math.hypot(u.dx-(u.pdx||0),u.dy-(u.pdy||0)),idle=u.alive&&!u.moving&&mv<1;
   const isp=1+((u.ph*7)%1)*.35,bob=idle?Math.round(Math.sin(T/(560*isp)+u.ph)*2.5):0;
   const he=u.hitAt?(T-u.hitAt)/220:9,hk=he<1?1-he:0,kb=Math.round(-(u.fd||1)*9*hk);
   const x=Math.round(u.x-u.w/2+u.dx)+kb,y=Math.round(u.y-u.h+u.dy)-hop+bob;
-  if(mv>14&&!S.pause&&!LOW&&S.speed<3)for(let q=1;q<=3;q++){ctx.save();ctx.globalAlpha=u.alpha*(.34-q*.08);const gx=x-(u.dx-u.pdx)*q*1.3,gy=y-(u.dy-u.pdy)*q*1.3;if(fl){ctx.translate(gx+u.w,gy);ctx.scale(-1,1)}else ctx.translate(gx,gy);ctx.drawImage(WH[u.img],0,0,u.w,u.h);ctx.restore()}
+  if(mv>14&&!S.pause&&!LOW&&S.speed<3)for(let q=1;q<=3;q++){ctx.save();ctx.globalAlpha=u.alpha*(.34-q*.08);const gx=x-(u.dx-u.pdx)*q*1.3,gy=y-(u.dy-u.pdy)*q*1.3;if(fl){ctx.translate(gx+u.w,gy);ctx.scale(-1,1)}else ctx.translate(gx,gy);ctx.drawImage(wh,0,0,u.w,u.h);ctx.restore()}
   u.pdx=u.dx;u.pdy=u.dy;
   const bw=idle?Math.sin(T/(420*isp)+u.ph):0,br=1+bw*.03,bx=1-bw*.015;
   const dd=u.alive?0:1-Math.max(0,u.alpha),sy=(1-.12*hk)*(1-dd*.6),sx=(1+.1*hk)*(1+dd*.45);
   ctx.save();ctx.globalAlpha=u.alpha;
-  const sq=u.sq||1,ro=(u.rot||0)+(u.moving&&u.alive?(u.fd||1)*.07:0)-(u.fd||1)*.14*hk;ctx.translate(x+u.w/2,y+u.h);ctx.rotate(ro);ctx.scale((fl?-1:1)*bx*sx/Math.sqrt(sq),br*sq*sy);ctx.translate(-u.w/2,-u.h)
+  const sq=u.sq||1,ro=(u.rot||0)+(u.moving&&u.alive?(u.fd||1)*.07:0)-(u.fd||1)*.14*hk;ctx.translate(x+u.w/2,y+u.h);ctx.rotate(ro);ctx.scale((fl?-1:1)*bx*sx/Math.sqrt(sq),br*sq*sy);ctx.scale(K,K);ctx.translate(-u.w/2,-u.h)
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(i,0,0,u.w,u.h);
-  if(u.flash>0){ctx.globalAlpha=u.alpha*Math.min(.8,u.flash*1.3);ctx.drawImage(WH[u.img],0,0,u.w,u.h)}
+  if(u.flash>0){ctx.globalAlpha=u.alpha*Math.min(.8,u.flash*1.3);ctx.drawImage(wh,0,0,u.w,u.h)}
   ctx.imageSmoothingEnabled=false;
   ctx.restore();
   if(idle&&!LOW&&!S.pause&&Math.random()<(S.speed>=3?.012:.03)){const c=(EL[u.el]||EL['어둠']);parts.push({x:u.x+u.dx+rnd(-u.w*.3,u.w*.3),y:u.y+u.dy-rnd(0,u.h*.5),vx:rnd(-8,8),vy:rnd(-45,-20),g:0,l:rnd(.6,1),m:1,c:Math.random()<.5?c.c:c.l,s:3})}
