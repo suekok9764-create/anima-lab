@@ -10,7 +10,7 @@
    IDEA: 반응을 공명 게이지에 모아 다섯이 함께 터뜨리는 턴제
    PICTURE: 넓은 원형 무대, 양 끝에 5마리씩, 가운데 빛나는 플라스크
    COLOUR/TYPE: 보라 밤하늘, 금테, 속성 고유색 · 주아체
-   LAYOUT: 위 보스 체력 띠 / 좌 아군 6 · 우 적 6 (앞줄·뒷줄) / 아래 필살기 카드·공명 게이지·기여도 */
+   LAYOUT: 위 보스 체력 띠 / 좌 아군 6 · 우 적 6 (앞줄·뒷줄) / 아래 궁극기 카드·공명 게이지·기여도 */
 html,body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;margin:0;height:100%;background:#0b0810;overflow:hidden;font-family:'Jua',sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 #stage{position:relative;width:1280px;height:720px;flex:none;transform-origin:center;overflow:hidden}
@@ -165,13 +165,13 @@ button:focus-visible{outline:4px solid #7cd0ff;outline-offset:2px}
 <div class="row"><img data-ic="물" alt="물"><span>+</span><img data-ic="풀" alt="풀"><span class="t">개화</span><span>피해 1.3배 · 아군 전체 조금 회복</span></div>
 <div class="row"><img data-ic="물" alt="물"><span>+</span><img data-ic="바람" alt="바람"><span class="t">폭풍우</span><span>피해 1.4배 · 포효를 늦추고 적을 굳힌다</span></div>
 <div class="row"><img data-ic="빛" alt="빛"><span>+</span><span>아무 속성</span><span class="t">촉매 반응</span><span>피해 1.5배 · 빛은 무엇과도 섞인다</span></div>
-<p>기본 공격은 흔적을 남기고, 다른 속성의 필살기로 치면 반응이 터져요. 표에 없는 조합은 믹스 반응(1.4배)이에요. 차례를 미는 반응은 보스의 포효를 늦추고 부하를 잠깐 굳혀요.</p>
+<p>기본 공격은 흔적을 남기고, 다른 속성의 궁극기로 치면 반응이 터져요. 표에 없는 조합은 믹스 반응(1.4배)이에요. 차례를 미는 반응은 보스의 포효를 늦추고 부하를 잠깐 굳혀요.</p>
 <button class="x fr" aria-label="닫기" data-close="leg"><svg width="20" height="20" viewBox="0 0 8 8" aria-hidden="true"><path d="M0 0h2v1h1v1h2V1h1V0h2v2H7v1H6v2h1v1h1v2H6V7H5V6H3v1H2v1H0V6h1V5h1V3H1V2H0z" fill="#fff"/></svg></button>
 </div>
 
 <div id="intro" class="panel fr">
 <h2>믹스 전투 · 6 대 6</h2>
-<p>아니마들은 알아서 싸우고, 기본 공격은 적에게 <span style="color:#7cd0ff">속성 흔적</span>을 남겨요.<br>아래 카드가 반짝이면 눌러서 필살기를 써요.<br>다른 속성의 필살기로 흔적을 치면 <span style="color:#ffd84a">믹스 반응</span>이 터져요.</p>
+<p>아니마들은 알아서 싸우고, 기본 공격은 적에게 <span style="color:#7cd0ff">속성 흔적</span>을 남겨요.<br>아래 카드가 반짝이면 눌러서 궁극기를 써요.<br>다른 속성의 궁극기로 흔적을 치면 <span style="color:#ffd84a">믹스 반응</span>이 터져요.</p>
 <button class="go2 fr out" id="bGo">전투 시작</button>
 </div>
 
@@ -299,7 +299,7 @@ const DEF=[
 {id:'bp',sz:1.22,name:'월잠석신',sub:'벨페고르',role:'지원',rng:'R',side:'A',img:'m_bp',il:'bp',el:'바위',star:M6,hp:3700,atk:90,int:1.4,spd:.9,col:2,row:1,face:[75,22,34],
  ult:{n:'달의 자장가',fx:'lull',ds:'아군 전체 회복 · 잠든 동안 계속 회복 · 적에 바위 흔적'},pas:'잠든 동안 받는 피해 절반'},
 {id:'hj',sz:1,name:'청람풍신',sub:'후진',role:'지원',rng:'R',side:'A',img:'m_hj',il:'hj',el:'바람',star:M6,hp:3300,atk:100,int:1.25,spd:1.25,col:1,row:2,face:[102,10,34],
- ult:{n:'풍백 해방',fx:'gale',ds:'바람 자루를 풀어 적을 날리고 굳힌다 · 아군 필살기 충전'},pas:'살아 있으면 아군 필살기 충전 10% 빠름'},
+ ult:{n:'풍백 해방',fx:'gale',ds:'바람 자루를 풀어 적을 날리고 굳힌다 · 아군 궁극기 충전'},pas:'살아 있으면 아군 궁극기 충전 10% 빠름'},
 {id:'g',sz:1.3,name:'수정거인',role:'수호',rng:'M',side:'E',img:'u_gol',el:'바위',star:'★★★★★',hp:9500,atk:95,int:1.8,col:0,row:0,face:[40,4,30],rate:6,ult:{n:'수정 방벽',fx:'guard',ds:'아군 전체 보호막 · 적의 공격을 끌어온다'}},
 {id:'b',sz:1,name:'흑월마루',rng:'M',side:'E',boss:1,img:'u_boss',el:'어둠',hp:30000,atk:215,int:1.7,col:0,row:1,face:[98,36,28]},
 {id:'mi',sz:1.12,name:'심판휘익',rng:'M',side:'E',img:'u_mic',el:'바람',hp:6600,atk:122,int:1.2,col:1,row:0,face:[52,6,28]},
@@ -362,7 +362,7 @@ function newBattle(auto){
   const g=$('go');g.classList.remove('show');void g.offsetWidth;g.classList.add('show');
   const gen=GEN;waitR(1000).then(()=>{if(gen===GEN)S.started=true});
 }
-function setHint(t){$('wh').textContent=t!==undefined?t:S.auto?'자동 전투 중 · 자동을 끄면 필살기를 직접 써요':'필살기가 찬 카드를 꾹 누른 채 전장으로 끌어 조준해요 · 그냥 누르면 알아서 조준'}
+function setHint(t){$('wh').textContent=t!==undefined?t:S.auto?'자동 전투 중 · 자동을 끄면 궁극기를 직접 써요':'궁극기가 찬 카드를 꾹 누른 채 전장으로 끌어 조준해요 · 그냥 누르면 알아서 조준'}
 
 function buildCards(){
   const box=$('cards');box.innerHTML='';
@@ -371,9 +371,9 @@ function buildCards(){
     u.fu=u.fc.toDataURL();
     d.innerHTML='<span class="l"><span class="n out"></span><span class="t"><img alt="" src="'+u.fu+'"><span class="r"></span></span><span class="hp"><i></i></span></span><span class="s"><span class="sb"><img alt="" src="'+iconURL(UIC[u.ult.fx],5)+'"><span class="cv"></span></span><span class="sn"></span></span>';
     d.insertAdjacentHTML('beforeend','<span class="inf">?</span>'+(u.auto?'<span class="ac">🔁<i></i></span>':''));d.querySelector('.inf').onpointerdown=ev=>{ev.stopPropagation();ev.preventDefault();showTip(u)};
-    d.querySelector('.n').textContent=u.name;d.querySelector('.sn').textContent=u.ult.n;const r=d.querySelector('.r');r.textContent=u.role;r.style.color=ROLE[u.role];d.setAttribute('aria-label',u.name+' 필살기 '+u.ult.n);
+    d.querySelector('.n').textContent=u.name;d.querySelector('.sn').textContent=u.ult.n;const r=d.querySelector('.r');r.textContent=u.role;r.style.color=ROLE[u.role];d.setAttribute('aria-label',u.name+' 궁극기 '+u.ult.n);
     d.onclick=()=>{if(S&&!S.auto&&!S.aim&&u.alive&&u.gauge>=100&&!u.ultReq&&!(u.taunted>0))u.ultReq=true};
-    d.onpointerdown=ev=>{if(!S||S.auto||S.over||S.pause||S.aim||!u.alive||u.gauge<100||u.ultReq||u.sleep>0)return;if(u.taunted>0){float(u.x,u.y-u.h-40,'도발당함! 필살기 불가','#ff9a8a');return}ev.preventDefault();S.aim={u,p:autoAim(u),free:false,id:ev.pointerId};setHint(AIM[u.ult.fx].h)};
+    d.onpointerdown=ev=>{if(!S||S.auto||S.over||S.pause||S.aim||!u.alive||u.gauge<100||u.ultReq||u.sleep>0)return;if(u.taunted>0){float(u.x,u.y-u.h-40,'도발당함! 궁극기 불가','#ff9a8a');return}ev.preventDefault();S.aim={u,p:autoAim(u),free:false,id:ev.pointerId};setHint(AIM[u.ult.fx].h)};
     box.appendChild(d);u.card=d;u.ck='';
   });
 }
@@ -464,10 +464,10 @@ async function attack(u){
   if(tk){await Promise.all([tween(tk,'dx',0,200),tween(tk,'dy',0,200)]);tk.busy=false;tk.guardCd=3.5;tk.cool=Math.min(tk.cool,.5)}
   u.cool=u.int*(u.rage>0?.45:1)*rnd(.9,1.1);u.busy=false;
 }
-const AUD={st:'눈앞의 적을 강하게 벤다',lu:'체력이 제일 낮은 적을 빛 화살로 저격',bp:'체력이 제일 낮은 아군을 회복',hj:'아군 전체 필살기 게이지를 조금 채움',lv:'아군 전체에 얇은 물 보호막',bz:'체력 낮은 아군 2명의 피해 70%를 대신 받음',g:'체력 낮은 아군 1명의 피해 70%를 대신 받음',as:'체력이 제일 낮은 적에게 뛰어들어 베고 잠깐 은신',mm:'체력이 제일 낮은 적에게 금화를 던짐'};
+const AUD={st:'눈앞의 적을 강하게 벤다',lu:'체력이 제일 낮은 적을 빛 화살로 저격',bp:'체력이 제일 낮은 아군을 회복',hj:'아군 전체 궁극기 게이지를 조금 채움',lv:'아군 전체에 얇은 물 보호막',bz:'체력 낮은 아군 2명의 피해 70%를 대신 받음',g:'체력 낮은 아군 1명의 피해 70%를 대신 받음',as:'체력이 제일 낮은 적에게 뛰어들어 베고 잠깐 은신',mm:'체력이 제일 낮은 적에게 금화를 던짐'};
 const UIE={rage:'🔥',feast:'🍇',sweep:'🌊',star:'🌟',lull:'🌙',gale:'🌪️',guard:'🛡️',bind:'🧵',gold:'💰'};
-function skRows(u){const c=EL[u.el];return '<div class="s"><b style="background:'+c.c+'">'+(UIE[u.ult.fx]||'💥')+'</b><div><em>'+u.ult.n+'</em><small>필살기</small><br>'+u.ult.ds+'</div></div>'+(u.auto?'<div class="s"><b style="background:#9fd8ff">🔁</b><div><em>'+u.auto.n+'</em><small>자동 · '+u.auto.cd+'초마다</small><br>'+(AUD[u.id]||'')+'</div></div>':'')+(u.pas?'<div class="s"><b style="background:#e6d8ff">🧿</b><div><em>패시브</em><br>'+u.pas+'</div></div>':'')}
-function showTip(u){const t=$('tip');t.innerHTML='<div class="h">'+u.name+' · '+u.role+' · '+u.el+'</div>'+skRows(u)+'<div style="font-size:14px;color:#9a8ab0">눌러서 닫기 · 필살기는 카드를 꾹 눌러 끌면 조준</div>';t.classList.add('show')}
+function skRows(u){const c=EL[u.el];return '<div class="s"><b style="background:'+c.c+'">'+(UIE[u.ult.fx]||'💥')+'</b><div><em>'+u.ult.n+'</em><small>궁극기</small><br>'+u.ult.ds+'</div></div>'+(u.auto?'<div class="s"><b style="background:#9fd8ff">🔁</b><div><em>'+u.auto.n+'</em><small>자동 · '+u.auto.cd+'초마다</small><br>'+(AUD[u.id]||'')+'</div></div>':'')+(u.pas?'<div class="s"><b style="background:#e6d8ff">🧿</b><div><em>패시브</em><br>'+u.pas+'</div></div>':'')}
+function showTip(u){const t=$('tip');t.innerHTML='<div class="h">'+u.name+' · '+u.role+' · '+u.el+'</div>'+skRows(u)+'<div style="font-size:14px;color:#9a8ab0">눌러서 닫기 · 궁극기는 카드를 꾹 눌러 끌면 조준</div>';t.classList.add('show')}
 function showSkills(){$('sklG').innerHTML=U.filter(u=>u.side==='A').map(u=>'<div style="background:#1a1322;border:2px solid #120d18;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:8px;font-size:20px"><img src="'+u.fu+'" style="width:34px;height:34px;image-rendering:pixelated;border:2px solid #120d18">'+u.name+' <span style="font-size:15px;color:#b8a8c8">'+u.role+'</span></div>'+skRows(u).replace(/id="tip"/g,'')+'</div>').join('');$('skl').classList.add('show')}
 function bubble(u,t){const d=document.createElement('div');d.className='bub';d.textContent=t;d.style.left=(u.x+u.dx)+'px';d.style.top=Math.max(76,u.y-u.h-52)+'px';$('floats').appendChild(d);setTimeout(()=>d.remove(),1200)}
 /* 자동 스킬: 쿨마다 알아서 나간다 (도발·수면 중에는 못 씀) */
@@ -561,7 +561,7 @@ function feedGauge(t,m1,m2){
   }:null}));
 }
 
-/* 기본 공격은 흔적을 남기고, 필살기는 흔적을 터뜨린다 */
+/* 기본 공격은 흔적을 남기고, 궁극기는 흔적을 터뜨린다 */
 function hit(a,t,m,o){
   o=o||{};if(!t||!t.alive)return;t.hitAt=T;
   let r=null;const old=t.mark,el=a.el;
