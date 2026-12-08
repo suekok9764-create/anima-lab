@@ -48,6 +48,11 @@ b{font-weight:400}
 .mini{position:absolute;z-index:3;display:none;cursor:pointer;filter:drop-shadow(0 6px 5px rgba(10,20,30,.35))}.mini .mb{height:100%;display:block;position:relative;transform-origin:50% 100%;animation:mnb 2.2s ease-in-out infinite}.mini.act .mb{animation:mna .5s ease-out}.mini .hs{position:absolute;opacity:.78;pointer-events:none;animation:hsf 2.6s ease-in-out infinite}.mini.act .hs{animation:hsa .5s ease-out}
 @keyframes mnb{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-3px) scaleY(1.025)}}@keyframes mna{0%{transform:translateX(-10px) rotate(-6deg)}35%{transform:translateX(22px) rotate(5deg) scale(1.06)}100%{transform:translateX(0)}}
 @keyframes hsf{0%,100%{translate:0 0;opacity:.7}50%{translate:0 -4px;opacity:.9}}@keyframes hsa{0%{scale:1}40%{scale:1.28;opacity:1}100%{scale:1}}
+.tfk{position:absolute;background:rgba(8,6,16,.66);pointer-events:auto}.tfr{position:absolute;border:4px solid #ffd84a;border-radius:14px;box-shadow:0 0 0 5px rgba(255,216,74,.3),0 0 28px #ffd84a;animation:tfp .9s ease-in-out infinite;pointer-events:none}
+.tff{position:absolute;font-size:44px;pointer-events:none;animation:tfj .7s ease-in-out infinite;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}@keyframes tfp{50%{transform:scale(1.05);box-shadow:0 0 0 9px rgba(255,216,74,.18),0 0 40px #ffd84a}}@keyframes tfj{50%{transform:translateY(-10px)}}
+.tfb{position:absolute;left:50%;transform:translateX(-50%);width:640px;display:flex;align-items:flex-end;gap:10px;pointer-events:none}.tfb img{width:120px;height:120px;object-fit:contain;flex:none}.tfb .bx{flex:1;background:#fdf8ef;border:3px solid #2c3540;border-radius:16px;padding:12px 18px 14px;font-size:20px;line-height:1.45;color:#27303a;box-shadow:0 8px 0 rgba(0,0,0,.25)}.tfb .bx b{color:#c2571a;font-weight:400}.tfb .nm{font-size:14px;color:#7b8794;margin-bottom:3px}
+#tbt{position:absolute;inset:0;background:#1b2a22 url(img/ui/tut_bg1.webp) center/cover;overflow:hidden}#tbt .dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.35),rgba(10,14,20,.6))}#tbt .u{position:absolute;bottom:120px;height:300px;transition:transform .16s ease-out,opacity .4s,filter .1s}#tbt .u img{height:100%;display:block;filter:drop-shadow(0 10px 8px rgba(0,0,0,.45))}#tbt .hp{position:absolute;left:10%;right:10%;top:-22px;height:12px;background:#1b1f26;border-radius:6px;border:2px solid #0d1014;overflow:hidden}#tbt .hp i{display:block;height:100%;background:#58d26a;transition:width .3s}#tbt .e .hp i{background:#e2554f}
+#tbt .dm{position:absolute;font-size:44px;color:#fff;-webkit-text-stroke:2px #1a0b24;animation:tdm .8s ease-out forwards;pointer-events:none}@keyframes tdm{from{transform:translateY(0);opacity:1}to{transform:translateY(-70px);opacity:0}}#tbt .ttl{position:absolute;left:0;right:0;top:26px;text-align:center;font-size:30px;color:#fff;text-shadow:0 3px 0 #10151c}
 #art{position:absolute;left:280px;top:0;width:720px;height:720px;background-size:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 110px,#000 610px,transparent 720px);mask-image:linear-gradient(90deg,transparent 0,#000 110px,#000 610px,transparent 720px);transition:opacity .4s;cursor:pointer}
 #prof{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px 0 4px;border-radius:26px;background:rgba(20,14,32,.85);border:2px solid #0e0a16;color:#fff}
 #prof .av{width:44px;height:44px;border-radius:50%;background:#fff center/cover;border:2.5px solid var(--gold)}
@@ -998,8 +1003,8 @@ function setRep(uid){REP=uid;const u=byU(uid),s=S(u);miniSet($('mMini'),s.id);$(
   $('nC').innerHTML=`${CBE(s.el,28)}${CBR(s.role,28)}${TIMG(u.tal,28)}<span class="ngr">성장 ${LIMG(rGr(Math.round(gg(u).hp)),24)}<small>/</small>${LIMG(rGr(Math.round(gg(u).av)),24)}</span>`;
   document.querySelectorAll('#nofaces .fc').forEach(e=>e.classList.toggle('sel',+e.dataset.u===uid))}
 const sortU=l=>l.slice().sort((a,b)=>S(b).gr-S(a).gr||b.star-a.star||b.lv-a.lv);
-R.main=()=>{cur();const l=sortU(U);
-  setRep(byU(REP)?REP:l[0].u);
+R.main=()=>{cur();profUpd();const l=sortU(U);const em=!l.length;['art','nameP','mMini'].forEach(k=>{const e=$(k);if(e)e.style.visibility=em?'hidden':''});
+  if(!em)setRep(byU(REP)?REP:l[0].u);
   const rd=HJ.filter(h=>h.pod!=null&&h.ready<=NOW()).length;$('hjSub').textContent=`깨울 수 있음 ${rd} · 보관 ${HJ.filter(h=>h.pod==null).length}`;$('hjBd').style.display=rd?'block':'none';
   $('mixSub').textContent=`보유 ${U.length}마리 · 일괄 조합`;labMini()};
 $('art').onclick=()=>openDet(REP);
@@ -1398,7 +1403,7 @@ function solveEv(i){const r=ROOMS[i];if(r.ev==='⚡'){INV.hg++;INV.gold+=3000}el
 setInterval(()=>{ROOMS.forEach(r=>{if(r.lock)return;const c=calc(r);r.st=Math.min(c.cap,r.st+c.rate/40)});if(CUR==='lab')R.lab();if(CUR==='main')labMini();if(CUR==='hatch')R.hatch()},5000);
 
 /* ===== 탐사 ===== */
-let ADV='hub';const LABLV=27;
+let ADV='hub';let LABLV=27;
 const IMGU=(n,w)=>`<img src="img/ui/${n}.webp" alt="" style="width:${w}px;height:${w}px;object-fit:contain">`;
 const DG=[{k:'main',n:'메인 탐사',d:'스테이지를 깨며 이야기를 따라가요',lv:1,c:'linear-gradient(135deg,#4fc3d9,#2a6fa8)',img:'adv_main',area:'grid-row:1/3;grid-column:1'},
 {k:'trial',n:'시련 던전',d:'골드 · 경험치 · 재료 · 촉매 · 원소 · 각성 시련',lv:3,c:'linear-gradient(135deg,#f6c445,#d0761a)',img:'adv_mat',area:'grid-row:1;grid-column:2/4'},
@@ -1437,7 +1442,7 @@ R.adv=()=>{cur();const W=$('advW');const d=DG.find(x=>x.k===ADV);$('advT').textC
    <div class="rpm">${NOTE[STS]}</div>
    <div class="rpt2">나타나는 아니마</div><div class="rpf">${STS===7?`<span class="rpq">?</span><span style="font-size:15px;color:#d0314a">보스 · 흑월마루 (어둠)</span>`:[0,1,2].map(k=>{const f=foes[(STS*3+k*5)%foes.length];return `<img src="${faceURL(f)}" alt="${f.n}">`}).join('')}</div>
    <div class="rpt2">얻는 것</div><div class="rpf rw">${IMGU('cur_gold',34)}${IMGU('item_exp',34)}${IMGU('menu_soulcrystal',34)}<span style="font-size:13px;color:#5d6b78">혼정은 가끔</span></div>
-   <div class="rpk"><button class="tbtn lg w" style="height:52px" onclick="go('team')">편성</button><button class="tbtn lg" style="flex:1;height:52px;justify-content:center;${st[2]<0?'opacity:.45':''}" ${st[2]<0?'disabled':''} onclick="location.href='battle.html?st='+STG[STS][0]">조사 시작</button></div></div></div></div>`;return}
+   <div class="rpk"><button class="tbtn lg w" style="height:52px" onclick="go('team')">편성</button><button class="tbtn lg" style="flex:1;height:52px;justify-content:center;${st[2]<0?'opacity:.45':''}" ${st[2]<0?'disabled':''} onclick="stGo()">조사 시작</button></div></div></div></div>`;return}
  if(ADV==='trial'){W.innerHTML=`<div style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:16px;position:absolute;inset:0">${TRD.map(t=>{const op=LABLV>=t.lv;return `<div class="pn" style="position:relative;padding:14px;text-align:center;display:flex;flex-direction:column;align-items:center;${op?'':'filter:grayscale(.9);opacity:.75'}">${IMGU(t.ic,120)}<div style="font-size:26px;margin-top:4px">${t.n}</div><div style="font-size:15px;color:var(--sub);margin:2px 0 10px;white-space:nowrap">${t.dr}</div><div class="sp"></div>${op?(t.k==='awk'?`<button class="btn r sm" style="width:180px" onclick="trialGo('awk')">아니마 고르기</button>`:`<button class="btn g sm" style="width:180px" onclick="trialGo('${t.k}')">입장 ${IMGU('cur_hourglass',24)}1</button>`):`<span class="chip">${IMGU('icon_lock',20)} 연구소장 Lv.${t.lv}</span>`}</div>`}).join('')}</div>
    <div class="chip" style="position:absolute;left:220px;top:-56px">시련 던전 입장 ${IMGU('cur_hourglass',22)} 1 · 보유 ${INV.hg}</div>`;return}
  if(ADV==='tower'){W.innerHTML=`<div class="pn" style="position:absolute;inset:0;padding:16px"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">${ELS.map((e,i)=>`<button class="pn fl0" style="height:236px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px" onclick="location.href='battle.html'">${IMGU('adv_tower',100)}<div style="font-size:24px">${EL[e].e} ${e}의 탑</div><div style="font-size:15px;color:var(--sub)">${[12,9,15,7,10,8,3,4][i]}층 · ${e} 아니마만</div></button>`).join('')}</div><div style="font-size:15px;color:var(--sub);margin-top:12px;text-align:center">층마다 규칙이 달라요 · 속성마다 아니마가 필요해서 별이 낮은 태초도 쓸모가 있어요 · 보상: 각성 정수</div></div>`;return}
@@ -1652,46 +1657,87 @@ const TSTEP=[
  {to:'team',h:1,t:'돌아온 형제와 함께 싸울 차례예요. <b>편성</b>에서 탐사대를 짜요.',in:'아니마를 집어서 원하는 칸에 끌어다 놓아요.'},
  {to:'adv',h:2,t:'준비 끝! <b>탐사</b>로 나가서 흩어진 형제들의 흔적을 찾아요.',in:'지도에서 첫 구역을 골라 출발해요. 필살기는 카드를 끌어서 조준할 수 있어요.'}];
 function tutEl(){let e=$('tut');if(!e){e=document.createElement('div');e.id='tut';$('stage').appendChild(e)}return e}
-function tutStart(){TUT.on=true;TUT.step=-1;const e=tutEl();e.className='tfull';
- e.innerHTML=`<div class="tnick"><img src="img/ui/helper_1.webp" alt=""><div class="th1">아니마 랩에 오신 걸 환영해요</div><div class="sb">연구소장님의 이름을 알려 주세요</div><input id="tnk" maxlength="8" placeholder="이름 (8자까지)" autocomplete="off"><button class="btn y" onclick="tutNick()">확인</button><button class="tskip" onclick="tutEnd(1)">건너뛰기</button></div>`}
+function tutStart(){newGame();TUT.on=true;TUT.step=-1;if(CUR!=='main')go('main');else R.main();const e=tutEl();e.style.cssText='';e.className='tfull';
+ e.innerHTML=`<div class="tnick"><img src="img/ui/helper_1.webp" alt=""><div class="th1">아니마 랩에 오신 걸 환영해요</div><div class="sb">연구소장님의 이름을 알려 주세요</div><input id="tnk" maxlength="8" placeholder="이름 (8자까지)" autocomplete="off"><button class="btn y" onclick="tutNick()">확인</button></div>`}
 function tutNick(){const v=($('tnk').value||'').trim()||'연구소장';TUT.name=v;tutProf();TUT.sl=0;tutSlide()}
-function tutProf(){const b=document.querySelector('#prof b');if(b){const sp=document.createElement('span');sp.style.color='#cfe0df';sp.textContent=' 연구소장 Lv.1';b.textContent=TUT.name;b.appendChild(sp)}}
-function tutSlide(){const s=TSTORY[TUT.sl],e=tutEl();if(!s){tutGuide(0);return}e.className='tfull';
+function tutProf(){const b=document.querySelector('#prof b');if(b){const sp=document.createElement('span');sp.style.color='#cfe0df';sp.textContent=' 연구소장 Lv.'+LABLV;b.textContent=TUT.name;b.appendChild(sp)}}
+function tutSlide(){const s=TSTORY[TUT.sl],e=tutEl();if(!s){tfStart();return}e.className='tfull';
  const maru=s.maru?`<div class="tmr${s.maru===2?' sc':''}">${TMARU.map((x,i)=>`<img src="img/std/c_${x}.webp" style="--i:${i}" alt="">`).join('')}</div>${s.maru===2?'<div class="twave"></div>':''}`:'';
- e.innerHTML=`<div class="tsl" style="background:${s.bg}" onclick="TUT.sl++;tutSlide()">${maru}<div class="tdl">${s.h?`<img class="th" src="img/ui/helper_${s.h}.webp" alt="">`:''}<div class="tbx"><div class="tn">${s.h?'혼이':'이야기'}</div><div class="tt"></div><div class="tnx">눌러서 계속 ▶</div></div></div><button class="tskip" onclick="event.stopPropagation();tutGuide(0)">건너뛰기</button></div>`;
+ e.innerHTML=`<div class="tsl" style="background:${s.bg}" onclick="TUT.sl++;tutSlide()">${maru}<div class="tdl">${s.h?`<img class="th" src="img/ui/helper_${s.h}.webp" alt="">`:''}<div class="tbx"><div class="tn">${s.h?'혼이':'이야기'}</div><div class="tt"></div><div class="tnx">눌러서 계속 ▶</div></div></div><button class="tskip" onclick="event.stopPropagation();tfStart()">이야기 넘기기</button></div>`;
  e.querySelector('.tt').textContent=s.t}
+function profUpd(){const sp=document.querySelector('#prof b span');if(sp)sp.textContent=' 연구소장 Lv.'+LABLV}
+function newGame(){U.length=0;for(const k in INV)if(typeof INV[k]==='number')INV[k]=0;INV.gold=3000;INV.hg=5;HJ.length=0;BD=[null,null,null,null,null,null,null,null,null];REP=null;LABLV=1;STG.forEach((x,i)=>x[2]=i?-1:0);STS=0;ADV='hub';TUT.done=false;
+  const st=SP.find(x=>x.gr===2)||SP.find(x=>x.gr===1);addHJ(st.id,{wait:0,src:'연구소 보관고'});try{localStorage.removeItem('al_demo')}catch(e){}}
+function stGo(){if(TF.on){tutBattle();return}location.href='battle.html?st='+STG[STS][0]}
+const TF={on:false,i:0,sig:'',bt:false};const vis=q=>[...document.querySelectorAll(q)].find(x=>x.offsetParent&&x.getBoundingClientRect().width>4);const ovOn=()=>$('ov').classList.contains('on');
+const TFS=[
+ {h:2,t:'연구소 보관고에 <b>혼정</b>이 하나 남아 있어요. 여기를 눌러 공명실로 가요!',sel:()=>vis('#s-main [onclick*="go(\'hatch\')"]'),done:()=>CUR==='hatch'},
+ {h:1,t:'공명대 위 혼정이 깨어날 준비를 마쳤어요. <b>깨우기</b>를 눌러요!',sel:()=>vis('#s-hatch .pod .pb2.g'),done:()=>U.length>=1},
+ {h:3,free:1,t:'첫 아니마예요! 카드를 눌러 <b>재능</b>과 <b>성격</b>을 확인하고 닫아 주세요.',done:()=>!ovOn()},
+ {h:2,pre:()=>{BD=[null,null,null,null,U[0].u,null,null,null,null];REP=U[0].u;go('main')},t:'이 아이를 탐사대에 넣어 뒀어요. 이제 <b>탐사</b>로 나가 봐요!',sel:()=>vis('#s-main [onclick*="go(\'adv\')"]'),done:()=>CUR==='adv'},
+ {h:1,pre:()=>{ADV='main';STS=0;R.adv()},t:'첫 구역 <b>1-1 숲 어귀</b>예요. <b>조사 시작</b>을 눌러요!',sel:()=>vis('#s-adv .rpk .tbtn.lg:not(.w)'),done:()=>TF.bt},
+ {h:1,free:1,t:'',done:()=>TF.btDone},
+ {h:3,pre:()=>{window.TUTG=TMARU[Math.floor(Math.random()*6)];go('main')},t:'<b>다이아 1,500개</b>를 받았어요! 형제의 기척이 느껴져요. <b>뽑기</b>를 눌러요!',sel:()=>vis('#s-main .menu [onclick*="go(\'gacha\')"]')||[...document.querySelectorAll('#s-main [onclick*="go(\'gacha\')"]')].filter(x=>x.offsetParent&&x.id!=='evB')[0],done:()=>CUR==='gacha'},
+ {h:1,t:'<b>10회 뽑기</b>를 눌러요. 형제 한 마리가 꼭 돌아와요!',sel:()=>vis('#s-gacha [onclick="pullAsk(10)"]'),done:()=>!!$('pqA')},
+ {h:1,t:'<b>뽑기</b>를 눌러 확인해요.',sel:()=>vis('#pqA .tbtn.lg:not(.w)'),done:()=>U.length>=11},
+ {h:3,free:1,t:'손잡이를 끝까지 끌어 캡슐을 열어요. 카드를 눌러 확인하고 닫아 주세요.',done:()=>!ovOn()&&!$('pqA')}];
+function tfStart(){TUT.on=true;TF.on=true;TF.i=0;TF.sig='';TF.bt=false;TF.btDone=false;const e=tutEl();e.className='tfc';e.style.cssText='position:absolute;inset:0;z-index:9000;pointer-events:none';e.innerHTML='';if(CUR!=='main')go('main');else R.main();if(!TF.iv)TF.iv=setInterval(tfTick,200);tfTick()}
+function tfTick(){if(!TF.on)return;let st=TFS[TF.i];if(!st){tfEnd();return}
+  if(st.done()){TF.i++;TF.sig='';st=TFS[TF.i];if(!st){tfEnd();return}if(st.pre)st.pre()}
+  const e=tutEl(),sr=$('stage').getBoundingClientRect(),k=sr.width/1280,t=st.sel?st.sel():null;let x=0,y=0,w=0,h=0;
+  if(t){const r=t.getBoundingClientRect();x=Math.round((r.left-sr.left)/k)-8;y=Math.round((r.top-sr.top)/k)-8;w=Math.round(r.width/k)+16;h=Math.round(r.height/k)+16}
+  const sig=TF.i+'|'+x+'|'+y+'|'+w+'|'+h+'|'+(t?1:0);if(sig===TF.sig)return;TF.sig=sig;
+  const bub=st.t?`<div class="tfb" style="${st.free||(t&&y+h/2>380)?'top:14px':'bottom:26px'}"><img src="img/ui/helper_${st.h||1}.webp" alt=""><div class="bx"><div class="nm">혼이 · 안내 ${Math.min(TF.i+1,TFS.length)} / ${TFS.length}</div>${st.t}</div></div>`:'';
+  if(st.free){e.innerHTML=bub;return}
+  if(!t){e.innerHTML=`<div class="tfk" style="inset:0;background:rgba(8,6,16,.25)"></div>`+bub;return}
+  e.innerHTML=`<div class="tfk" style="left:0;top:0;width:1280px;height:${Math.max(0,y)}px"></div><div class="tfk" style="left:0;top:${y+h}px;width:1280px;height:${Math.max(0,720-y-h)}px"></div><div class="tfk" style="left:0;top:${y}px;width:${Math.max(0,x)}px;height:${h}px"></div><div class="tfk" style="left:${x+w}px;top:${y}px;width:${Math.max(0,1280-x-w)}px;height:${h}px"></div><div class="tfr" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div><div class="tff" style="left:${x+w/2-22}px;top:${y+h-4}px">👆</div>`+bub}
+function tfEnd(){TF.on=false;clearInterval(TF.iv);TF.iv=0;const e=tutEl();e.style.cssText='';tutEnd()}
+function tutBattle(){TF.bt=true;const u=U[0],s=S(u),foes=SP.filter(x=>x.gr===1).slice(3,5),ov=$('ov');
+  ov.innerHTML=`<div id="tbt"><div class="dim"></div><div class="ttl">1-1 숲 어귀 · 첫 조사</div><div class="u a" id="tbA" style="left:210px"><div class="hp"><i style="width:100%"></i></div><img src="${cutURL(s)}" alt=""></div>${foes.map((f,i)=>`<div class="u e" id="tbE${i}" style="right:${150+i*230}px;height:${240}px"><div class="hp"><i style="width:100%"></i></div><img src="${cutURL(f)}" alt="" style="transform:scaleX(-1)"></div>`).join('')}</div>`;ov.classList.add('on');
+  const A=$('tbA'),box=$('tbt'),dm=(el,v,c)=>{const d=document.createElement('div');d.className='dm';d.textContent=v;d.style.color=c||'#fff';const r=el.getBoundingClientRect(),b=box.getBoundingClientRect(),k=b.width/1280;d.style.left=((r.left-b.left)/k+r.width/k/2-30)+'px';d.style.top=((r.top-b.top)/k+20)+'px';box.appendChild(d);setTimeout(()=>d.remove(),800)};
+  const hit=(el,p)=>{el.querySelector('.hp i').style.width=p+'%';el.style.filter='brightness(2.4)';setTimeout(()=>el.style.filter='',110);if(p<=0)setTimeout(()=>{el.style.opacity=0;el.style.transform+=' translateY(30px)'},180)};
+  const seq=[[600,()=>{A.style.transform='translateX(520px) rotate(6deg)'}],[780,()=>{hit($('tbE1'),45);dm($('tbE1'),'128','#ffe27a');A.style.transform=''}],
+   [1500,()=>{$('tbE1').style.transform='translateX(-420px)'}],[1680,()=>{hit(A,78);dm(A,'41','#ff8a7a');$('tbE1').style.transform=''}],
+   [2400,()=>{A.style.transform='translateX(520px) rotate(6deg)'}],[2580,()=>{hit($('tbE1'),0);dm($('tbE1'),'163','#ffe27a');A.style.transform=''}],
+   [3300,()=>{$('tbE0').style.transform='translateX(-640px)'}],[3480,()=>{hit(A,55);dm(A,'47','#ff8a7a');$('tbE0').style.transform=''}],
+   [4200,()=>{A.style.transform='translateX(300px) rotate(6deg)'}],[4380,()=>{hit($('tbE0'),50);dm($('tbE0'),'141','#ffe27a');A.style.transform=''}],
+   [5100,()=>{A.style.transform='translateX(300px) rotate(8deg) scale(1.12)'}],[5300,()=>{hit($('tbE0'),0);dm($('tbE0'),'필살! 312','#ffd24a');A.style.transform=''}],
+   [6300,()=>{box.insertAdjacentHTML('beforeend',`<div class="lab on" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,10,16,.6)"><div class="pn modal pop" style="width:520px"><div class="hd pu">조사 성공 ★★★</div><div style="padding:18px 26px 22px;text-align:center"><div style="font-size:18px;color:var(--sub);margin-bottom:12px">첫 조사 보상</div><div style="display:flex;justify-content:center;gap:26px;font-size:24px;margin-bottom:8px"><span><img class="ic" src="img/ui/cur_diamond.webp" alt="" style="width:34px;height:34px;vertical-align:middle"> 1,500</span><span><img class="ic" src="img/ui/cur_gold.webp" alt="" style="width:34px;height:34px;vertical-align:middle"> 500</span></div><div style="font-size:20px;color:#c2571a;margin:10px 0 16px">연구소장 Lv.1 → <b style="font-weight:400">Lv.2</b> · 믹스가 열렸어요</div><button class="btn y" id="tbOk" style="width:220px;height:54px;font-size:22px" onclick="tutBattleEnd()">받기</button></div></div></div>`)}]];
+  seq.forEach(([t,f])=>setTimeout(()=>{if($('tbt'))f()},t))}
+function tutBattleEnd(){INV.dia+=1500;INV.gold+=500;LABLV=2;STG[0][2]=3;STG[1][2]=0;TF.btDone=true;$('ov').classList.remove('on');$('ov').innerHTML='';cur();profUpd();saveGame();go('main')}
 function tutGuide(i){TUT.step=i;TUT.in=false;const s=TSTEP[i];if(!s){tutEnd();return}if(CUR!=='main')go('main');if(s.pre)s.pre();tutBubble(s.t,s.h,`[onclick*="go('${s.to}')"]`)}
 function tutBubble(html,h,sel,next){const e=tutEl();e.className='tgd';const st=$('stage').getBoundingClientRect(),k=st.width/1280;let ring='';
  if(sel){const t=[...document.querySelectorAll('#s-main '+sel)].find(x=>x.offsetParent);if(t){const r=t.getBoundingClientRect();const x=(r.left-st.left)/k,y=(r.top-st.top)/k,w=r.width/k,hh=r.height/k;ring=`<div class="tring" style="left:${x-8}px;top:${y-8}px;width:${w+16}px;height:${hh+16}px"></div><div class="tfin" style="left:${x+w/2-22}px;top:${y+hh-6}px">👆</div>`}}
  e.innerHTML=`${ring}<div class="tgbx${next?' nx':''}" ${next?'onclick="tutNext()"':''}><img class="th" src="img/ui/helper_${h||1}.webp" alt=""><div class="tbx"><div class="tn">혼이 <span>${TUT.step+1} / ${TSTEP.length}</span></div><div class="tt">${html}</div>${next?'<div class="tnx">저를 누르면 다음으로 ▶</div>':''}</div></div><button class="tskip g" onclick="tutEnd(1)">안내 끄기</button>`}
 function tutNext(){tutGuide(TUT.step+1)}
-function tutEnd(skip){TUT.on=false;TUT.done=true;saveGame();window.TUTG=null;const e=tutEl();if(skip){e.className='';e.innerHTML='';return}if(CUR!=='main')go('main');e.className='tfull';
- e.innerHTML=`<div class="tnick"><img src="img/ui/helper_3.webp" alt=""><div class="th1">안내 끝! 정식 연구소장 등록</div><div class="sb">이제부터는 왼쪽 위 <b>연구 임무</b>가 길을 알려 줘요.<br>흩어진 형제는 다섯. 탐사에서 흔적을 찾아봐요!</div><button class="btn y" onclick="tutEnd(1)">연구 시작</button></div>`}
+function tutEnd(skip){TUT.on=false;TF.on=false;TUT.done=true;saveGame();window.TUTG=null;const e=tutEl();if(skip){e.className='';e.innerHTML='';return}if(CUR!=='main')go('main');e.className='tfull';
+ e.innerHTML=`<div class="tnick"><img src="img/ui/helper_3.webp" alt=""><div class="th1">안내 끝! 정식 연구소장 등록</div><div class="sb">이제부터는 왼쪽 위 <b>연구 임무</b>가 길을 알려 줘요.<br>첫 형제가 돌아왔어요. 남은 형제들은 탐사에서 찾아봐요!</div><button class="btn y" onclick="tutEnd(1)">연구 시작</button></div>`}
 const _go=go;go=function(s){_go(s);if(TUT.on&&TUT.step>=0&&!TUT.in){const st=TSTEP[TUT.step];if(st&&s===st.to){TUT.in=true;tutBubble(st.in,1,null,true)}}};
 
 /* ===== 저장 · 설정 ===== */
 const SAVEK='al_save_v1';let SAVEOK=true,WIPE=0;
-function saveGame(){if(TUT.on&&TUT.step<0)return;try{localStorage.setItem(SAVEK,JSON.stringify({v:1,t:Date.now(),U,UID,INV,REP,HJ:typeof HJ!=='undefined'?HJ:[],BD:typeof BD!=='undefined'?BD:null,ARP,ARB,nick:TUT.name||'',tut:TUT.done?1:0}));SAVEOK=true}catch(e){SAVEOK=false}}
+function saveGame(){if(TUT.on&&TUT.step<0)return;try{localStorage.setItem(SAVEK,JSON.stringify({v:1,t:Date.now(),U,UID,INV,REP,HJ:typeof HJ!=='undefined'?HJ:[],BD:typeof BD!=='undefined'?BD:null,ARP,ARB,nick:TUT.name||'',tut:TUT.done?1:0,lv:LABLV,stg:STG.map(x=>x[2])}));SAVEOK=true}catch(e){SAVEOK=false}}
 function loadGame(){let d=null;try{d=JSON.parse(localStorage.getItem(SAVEK)||'null')}catch(e){SAVEOK=false}if(!d||d.v!==1||!Array.isArray(d.U)||!d.U.length)return false;
  try{const ok=d.U.filter(u=>u&&SPI(u.id));if(!ok.length)return false;U.length=0;ok.forEach(u=>U.push(u));UID=Math.max(d.UID||1,...U.map(u=>u.u+1));Object.assign(INV,d.INV||{});
   if(Array.isArray(d.HJ)&&typeof HJ!=='undefined'){HJ.length=0;d.HJ.forEach(h=>HJ.push(h))}
   if(Array.isArray(d.BD)&&typeof BD!=='undefined')BD=d.BD.map(x=>x!=null&&U.some(u=>u.u===x)?x:null);
   if(typeof d.ARP==='number')ARP=d.ARP;if(Array.isArray(d.ARB))ARB=d.ARB;
-  REP=U.some(u=>u.u===d.REP)?d.REP:U[0].u;TUT.name=d.nick||'';TUT.done=!!d.tut;return true}catch(e){return false}}
+  REP=U.some(u=>u.u===d.REP)?d.REP:U[0].u;TUT.name=d.nick||'';TUT.done=!!d.tut;if(typeof d.lv==='number'){LABLV=d.lv;if(Array.isArray(d.stg))d.stg.forEach((v,i)=>{if(STG[i])STG[i][2]=v})}else{TUT.done=true;try{localStorage.setItem('al_demo','1')}catch(e){}}return true}catch(e){return false}}
 function setOpen(){WIPE=0;let when='아직 저장된 기록이 없어요';try{const d=JSON.parse(localStorage.getItem(SAVEK)||'null');if(d&&d.t){const m=Math.max(0,Math.round((Date.now()-d.t)/60000));when=m<1?'방금 저장됨':m+'분 전에 저장됨'}}catch(e){}
  $('ov').innerHTML=`<div class="pn modal pop" style="width:560px"><div class="hd pu">설정</div><div style="padding:18px 26px 22px;display:flex;flex-direction:column;gap:14px;text-align:left">
  <div style="font-size:18px">연구소장 <b style="font-weight:400;color:#c2571a">${TUT.name||'썬제로'}</b></div>
  <div style="font-size:15px;color:var(--sub);line-height:1.5">${SAVEOK?'기록은 이 기기의 이 브라우저에 자동으로 저장돼요 · '+when:'이 브라우저에서는 저장이 막혀 있어요. 창을 닫으면 기록이 사라져요.'}<br>다른 기기와는 이어지지 않아요.</div>
- <button class="btn y" style="height:52px;font-size:19px" onclick="closeOv();tutStart()">튜토리얼 다시 보기</button>
- <button class="btn" id="wipeB" style="height:46px;font-size:16px" onclick="setWipe()">기록 지우고 처음 상태로</button>
+ <button class="btn y" id="wipeB" style="height:52px;font-size:18px" onclick="setWipe()">레벨 1부터 새로 시작 (튜토리얼)</button>
+ <button class="btn" style="height:46px;font-size:16px" onclick="demoAcc()">시안 보기용 계정 (아니마 전부 보유)</button>
  <button class="btn" style="height:46px;font-size:16px" onclick="closeOv()">닫기</button></div></div>`;$('ov').classList.add('on')}
-function setWipe(){if(!WIPE){WIPE=1;$('wipeB').textContent='정말 지울까요? 한 번 더 누르면 지워져요';return}try{localStorage.removeItem(SAVEK);localStorage.removeItem('al_nick')}catch(e){}location.reload()}
+function setWipe(){if(!WIPE){WIPE=1;$('wipeB').textContent='지금 기록이 지워져요. 한 번 더 누르면 시작';return}try{localStorage.removeItem(SAVEK);localStorage.removeItem('al_nick');localStorage.removeItem('al_demo')}catch(e){}location.href=location.pathname}
+function demoAcc(){try{localStorage.removeItem(SAVEK);localStorage.setItem('al_demo','1')}catch(e){}location.href=location.pathname}
 function nickShow(){if(!TUT.name)return;const b=document.querySelector('#prof b');if(b){const sp=b.querySelector('span');b.textContent=TUT.name+' ';if(sp)b.appendChild(sp)}}
 setInterval(saveGame,4000);addEventListener('pagehide',saveGame);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()});
 /* ===== 시작 ===== */
-loadGame();nickShow();
-loadAtl().then(()=>Promise.all(SP.filter(s=>s.img).map(s=>loadImg(s.img)))).then(()=>R.main());
-R.main();
+const DEMO=(()=>{try{return localStorage.getItem('al_demo')==='1'||/[?&]demo/.test(location.search)}catch(e){return false}})();const LOADED=loadGame();nickShow();const FRESH=!LOADED?!DEMO:!TUT.done;
+loadAtl().then(()=>Promise.all(SP.filter(s=>s.img).map(s=>loadImg(s.img)))).then(()=>{if(!TF.on&&!TUT.on)R.main()});
+R.main();if(FRESH)tutStart();
 </script>
 </body>
 </html>
