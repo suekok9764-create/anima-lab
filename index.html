@@ -115,6 +115,7 @@ b{font-weight:400}
 .hj .hjg{position:absolute;left:-6%;right:-6%;top:12%;bottom:12%;border-radius:50%}
 .hj .hji{position:absolute;inset:8% 0;isolation:isolate;display:flex;align-items:center;justify-content:center}
 .hj .hji img{max-width:100%;max-height:100%;display:block}
+.hj .hji .hjs{position:absolute;left:50%;top:47%;width:62%;height:44%;max-width:none;max-height:none;object-fit:contain;transform:translate(-50%,-50%);filter:grayscale(1) contrast(1.5) brightness(.55) drop-shadow(0 0 1.5px rgba(255,255,255,.95));opacity:.92;pointer-events:none}
 .hj .hjb{position:absolute;right:2%;bottom:5%;width:30%;aspect-ratio:1;border-radius:50%;background:#1b1429;border:2px solid #fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .hj .hjb img{width:78%!important;height:78%!important;object-fit:contain;margin:0!important}
 .hj .hji i{position:absolute;inset:0;mix-blend-mode:color;opacity:.9;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
@@ -334,6 +335,7 @@ b{font-weight:400}
 .mxs.bm .mxbm{animation:mxbm .7s ease-out forwards}@keyframes mxbm{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(11)}}
 .mxh{opacity:0}.mxs.bm .mxh{opacity:1;animation:popin .5s cubic-bezier(.2,1.7,.4,1) both;filter:drop-shadow(0 0 22px var(--gc))}
 .mxn{opacity:0;transition:opacity .3s .25s}.mxs.bm .mxn{opacity:1}
+.mxnm{font-size:24px;color:#fff;text-shadow:0 2px 0 #0b1016,0 0 12px var(--gc);white-space:nowrap}
 .mxup{color:#ffd84a;font-size:22px;animation:tbang .5s .3s cubic-bezier(.2,1.6,.4,1) both;display:inline-block;text-shadow:0 0 12px #ff9d2e}
 #board button.dok{border:3px solid #37d67a!important;background:#1d4a34!important;box-shadow:inset 0 0 18px #37d67a88}
 #board button.dno{border:3px solid #e5484d!important;background:#3d1c22!important;opacity:.6}
@@ -418,6 +420,19 @@ button.hx:hover{transform:scale(1.06);z-index:2}
 .wkc{position:relative;display:flex;gap:26px;animation:wkp var(--t) ease-in forwards}.wkh{animation:wks .09s linear infinite;animation-delay:calc(var(--t)*.45);filter:drop-shadow(0 0 26px var(--gc))}
 @keyframes wkp{0%{transform:scale(.85);filter:brightness(1)}45%{transform:scale(1.05);filter:brightness(1.15)}85%{transform:scale(1.22);filter:brightness(1.8)}100%{transform:scale(1.4);filter:brightness(4)}}
 @keyframes wks{0%{transform:translate(-4px,2px) rotate(-2deg)}50%{transform:translate(4px,-3px) rotate(2deg)}100%{transform:translate(-3px,-2px) rotate(-1deg)}}
+.wb{position:relative;width:1280px;height:720px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 46%,#fff 0,color-mix(in srgb,var(--gc) 70%,#fff) 16%,color-mix(in srgb,var(--gc) 55%,#1a1426) 46%,#15101f 82%);cursor:pointer}
+.wbr{position:absolute;left:50%;top:46%;width:1900px;height:1900px;margin:-950px;background:repeating-conic-gradient(rgba(255,255,255,.5) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 6%,transparent 60%);mask:radial-gradient(circle,#000 6%,transparent 60%);animation:spin 16s linear infinite,wbin .5s ease-out both}
+.wbr.b{background:repeating-conic-gradient(color-mix(in srgb,var(--gc) 60%,#fff) 0 3deg,transparent 3deg 15deg);animation:spin 11s linear infinite reverse,wbin .5s ease-out both}
+.wbg{position:absolute;left:50%;top:46%;width:560px;height:560px;margin:-280px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.55) 35%,transparent 70%);animation:wbpulse 1.6s ease-in-out infinite}
+.wbh{position:absolute;left:50%;top:46%;width:26px;height:30px;margin:-15px -13px;background:color-mix(in srgb,var(--gc) 45%,#fff);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);opacity:0;animation:wbfly 1.5s var(--d) cubic-bezier(.1,.7,.3,1) infinite}
+@keyframes wbfly{0%{opacity:1;transform:rotate(var(--a)) translateY(-60px) scale(calc(var(--s)*.4))}70%{opacity:.9}100%{opacity:0;transform:rotate(var(--a)) translateY(-520px) scale(var(--s))}}
+.wbpad{position:absolute;left:50%;bottom:150px;width:430px;height:70px;margin-left:-215px;border-radius:50%;background:radial-gradient(ellipse,rgba(20,14,34,.55) 0,rgba(20,14,34,.25) 45%,transparent 70%);box-shadow:0 0 0 3px color-mix(in srgb,var(--gc) 60%,transparent) inset}
+.wbi{position:relative;height:450px;max-width:620px;object-fit:contain;margin-top:-130px;filter:drop-shadow(0 10px 0 rgba(20,14,34,.35)) drop-shadow(0 0 26px #fff);animation:wbpop .75s cubic-bezier(.2,1.7,.35,1) both,wbbob 2.4s .8s ease-in-out infinite}
+@keyframes wbpop{0%{transform:scale(.15) translateY(120px);filter:brightness(6)}55%{filter:brightness(1.6)}100%{transform:scale(1)}}@keyframes wbbob{50%{transform:translateY(-10px)}}
+@keyframes wbin{0%{opacity:0;transform:scale(.3)}100%{opacity:1}}@keyframes wbpulse{50%{transform:scale(1.12);opacity:.8}}
+.wbn{position:absolute;left:0;right:0;bottom:54px;text-align:center;color:#fff;animation:tbang .5s .55s cubic-bezier(.2,1.6,.4,1) both;display:flex;flex-direction:column;align-items:center;gap:2px}
+.wbn b{font-size:44px;line-height:1.1;text-shadow:0 3px 0 #1a1426,0 0 18px var(--gc);font-weight:400}.wbn span{font-size:20px;text-shadow:0 2px 0 #1a1426}
+.wbt{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:rgba(255,255,255,.7);font-size:15px}
 .wkt{position:absolute;left:0;right:0;bottom:90px;text-align:center;color:#fff;font-size:26px;text-shadow:0 2px 0 #0b1016,0 0 14px var(--gc)}
 .wkb{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;border:10px solid var(--gc);opacity:0}.wk.bm .wkb{animation:mxbm .6s ease-out forwards}.wk.bm .wkb.d{border-color:#fff;animation-delay:.12s}.wk.bm .wkc{opacity:0;transition:opacity .15s}
 .g1w{display:flex;margin-top:30px}.g1a{position:relative;width:500px;height:440px;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--g) 55%,#fff),#dfe6ea 75%) center/cover;border-right:2.5px solid #22303d;display:flex;align-items:center;justify-content:center}.g1a>img:first-child{max-width:92%;max-height:92%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
@@ -756,7 +771,7 @@ const HARM=[['물','풀'],['불','바람'],['바위','풀']],CLASH=[['불','물'
 const has=(l,a,b)=>l.some(p=>(p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a));
 
 /* ===== 종 (도감) ===== */
-const F16=['st','bz','lv','lu','bp','hj','mm','as','pa','ki','te','ge','di','rj','ch','hu'];
+const F16=['st','bz','lv','lu','bp','hj','mm','as','pa','ki','te','ge','di','rj','ch','hu','mi'];
 const SP=[
 {id:'st',n:'삼염파쇄',t:'사탄 · 분노',el:'불',gr:7,role:'근접형',img:'m_st',u:['삼염 폭주','5초 동안 공격이 빨라지고 준 피해만큼 회복'],a:['염참','눈앞의 적을 강하게 벤다'],p:'잃은 체력만큼 공격력이 오른다',lead:1},
 {id:'bz',n:'만찬귀왕',t:'벨제붑 · 폭식',el:'풀',gr:7,role:'탱커형',img:'m_bz',u:['탐식의 연회','둘레의 적을 끌어당겨 도발하고 삼킨 피해를 돌려줌'],a:['대식가의 품','체력 낮은 아군 2명의 피해 70%를 대신 받음'],p:'받은 피해를 배 속에 모은다',lead:1},
@@ -776,7 +791,7 @@ const SP=[
 {id:'hu',n:'월하나방',t:'7대 미덕 · 겸손',el:'어둠',gr:7,role:'암살형',img:'m_hu',u:['달빛 인분','적 뒤로 날아들어 잠재운다'],a:['숨기','은신 뒤 체력 낮은 적에게 도약'],p:'은신 중 첫 공격 치명타'},
 {id:'mu',n:'무연진화',t:'이프리트',el:'불',gr:5,role:'원거리형',emo:'🔥',img:'m_st',u:['연기 없는 불','넓은 범위를 태운다'],a:['불티','체력 낮은 적을 저격'],p:'화상 걸린 적에게 피해 증가'},
 {id:'g',n:'수정거인',t:'수정 골렘',el:'바위',gr:5,role:'탱커형',img:'u_gol',face:[40,4,30],u:['수정 방벽','아군 전체 보호막 · 가까운 적을 도발'],a:['수정 갑주','체력 낮은 아군 1명의 피해 70% 대신 받음'],p:'보호막이 있으면 도발 시간 증가',lead:1},
-{id:'mi',n:'십자익성',t:'미카엘 · 심판',el:'빛',gr:7,role:'근접형',img:'u_mic',face:[52,6,28],u:['십자 강하','앞의 적을 꿰뚫는다'],a:['창 돌리기','둘레의 적을 밀어낸다'],p:'창 공격이 뒤의 적까지 닿는다'},
+{id:'mi',n:'십자익성',t:'미카엘 · 심판',el:'어둠',gr:7,role:'근접형',img:'m_mi',u:['십자 강하','앞의 적을 꿰뚫는다'],a:['창 돌리기','둘레의 적을 밀어낸다'],p:'창 공격이 뒤의 적까지 닿는다'},
 {id:'c1',n:'잉걸방울',t:'불 속성',el:'불',gr:1,role:'근접형',emo:'⚔️',img:'lo/d_c1',lo:1},
 {id:'c2',n:'숯돌이',t:'불 속성',el:'불',gr:1,role:'탱커형',emo:'🛡️',img:'lo/d_c2',lo:1},
 {id:'c3',n:'도깨비불',t:'불 속성',el:'불',gr:1,role:'원거리형',emo:'🏹',img:'lo/d_c3',lo:1},
@@ -993,7 +1008,8 @@ const talSpan=t=>`<span class="t${t}">${TAL[t]}</span>`;
 /* ===== 혼정 그림 ===== */
 const GRK={1:{k:'#b9b4c4',gem:'#e6e0ee'},2:{k:'#7cc98e',gem:'#d6f0d9'},3:{k:'#7fb0ea',gem:'#ffffff'},4:{k:'#a88cf0',gem:'#f0e6ff'},5:{k:'#f2b631',gem:'#e5484d'},6:{k:'#f6f1e4',gem:'#e5484d'},7:{k:'#241a35',gem:'#f2b631'}};
 function hjHTML(h,w){const e=EL[h.el];w=w||100;const u=INL['hj_'+h.gr];
-  return `<div class="hj" style="width:${w}px;height:${w*1.4}px"><div class="hjg" style="background:radial-gradient(circle,${e.c}66 0,transparent 68%)"></div><div class="hji"><img src="${u}" alt=""></div><span class="hjb" style="border-color:${e.c}">${e.e}</span></div>`}
+  return `<div class="hj" style="width:${w}px;height:${w*1.4}px"><div class="hjg" style="background:radial-gradient(circle,${e.c}66 0,transparent 68%)"></div><div class="hji"><img src="${u}" alt="">${h.id?`<img class="hjs" src="${bodyURL(SPI(h.id))}" alt="">`:''}</div><span class="hjb" style="border-color:${e.c}">${e.e}</span></div>`}
+const B17=new Set(['st','bz','lv','lu','bp','hj','mm','as','pa','ki','te','ge','di','rj','ch','hu','mi']);const bodyURL=s=>B17.has(s.id)?'img/std/c_'+s.id+'.webp':cutURL(s);
 const NOW=()=>Date.now();
 let HJ=[];
 function addHJ(id,o){const s=SPI(id);o=o||{};const h={k:UID++,id,gr:s.gr,el:s.el,floor:o.floor==null?-1:o.floor,ready:NOW()+(o.wait!=null?o.wait:wakeTime(s.gr)),src:o.src||'믹스'};HJ.unshift(h);if(o.pod!==false)podPut(h,o.wait);return h}
@@ -1083,7 +1099,7 @@ function mixOne(r){const g=r.g;let up=Math.random()*100<r.up,rg=up?g+1:g,el;
 function doMix(){const ps=PAIRS.filter(p=>p[0]&&p[1]);if(!ps.length)return;const res=[];
   ps.forEach(p=>{const r=pairPred(p);const o=mixOne(r);const pf=[p[0],p[1]].map(uid=>faceURL(S(byU(uid))));[p[0],p[1]].forEach(uid=>{const k=U.findIndex(x=>x.u===uid);U.splice(k,1);ROOMS.forEach(r=>{if(r.w)r.w=r.w.map(x=>x===uid?null:x)})});const h=addHJ(o.s.id,{floor:o.floor});h.up=o.up;h.pf=pf;res.push(h)});
   PAIRS=PAIRS.map(()=>[null,null]);PSEL=0;
-  const ov=$('ov');ov.innerHTML=`<div style="display:flex;gap:30px;align-items:flex-end;min-height:330px" id="mxR">${res.map((h,i)=>`<div class="mxs" id="mr${i}" style="--gc:${GRB[h.gr]}"><div class="mxst"><img class="mxp l" src="${h.pf[0]}" alt=""><img class="mxp r" src="${h.pf[1]}" alt=""><i class="mxsw"></i><i class="mxbm"></i><div class="mxh">${hjHTML(h,150)}</div></div><div class="mxn" style="color:#fff;font-size:20px;margin-top:6px"><div style="height:34px">${GIMG(h.gr,30)}</div><div>${EL[h.el].e} ${h.el}</div>${h.up?'<div class="mxup">▲ 등급 상승!</div>':''}${h.floor>=0?`<div style="font-size:15px;color:#cfe6e4">재능 ${TAL[h.floor]} 이상</div>`:''}</div></div>`).join('')}</div><div style="color:#fff;font-size:24px;margin-top:16px" id="mt">두 영혼이 섞이는 중…</div>`;ov.classList.add('on');
+  const ov=$('ov');ov.innerHTML=`<div style="display:flex;gap:30px;align-items:flex-end;min-height:330px" id="mxR">${res.map((h,i)=>`<div class="mxs" id="mr${i}" style="--gc:${GRB[h.gr]}"><div class="mxst"><img class="mxp l" src="${h.pf[0]}" alt=""><img class="mxp r" src="${h.pf[1]}" alt=""><i class="mxsw"></i><i class="mxbm"></i><div class="mxh">${hjHTML(h,150)}</div></div><div class="mxn" style="color:#fff;font-size:20px;margin-top:6px"><div style="height:34px">${GIMG(h.gr,30)}</div><div class="mxnm">${SPI(h.id).n}</div><div style="font-size:16px;color:#cfe6e4">${EL[h.el].e} ${h.el} · ${SPI(h.id).role}</div>${h.up?'<div class="mxup">▲ 등급 상승!</div>':''}${h.floor>=0?`<div style="font-size:15px;color:#cfe6e4">재능 ${TAL[h.floor]} 이상</div>`:''}</div></div>`).join('')}</div><div style="color:#fff;font-size:24px;margin-top:16px" id="mt">두 영혼이 섞이는 중…</div>`;ov.classList.add('on');
   const T0=1500,TG=res.length>3?450:750;
   res.forEach((h,i)=>{const e=$('mr'+i);setTimeout(()=>e.classList.add('go'),200);setTimeout(()=>{flash();e.classList.add('bm');if(h.gr>=4||h.up){const st=$('mxR');st.classList.remove('shk');void st.offsetWidth;st.classList.add('shk')}if(h.up)setTimeout(flash,220)},T0+i*TG)});
   setTimeout(()=>{const inPod=res.filter(h=>h.pod!=null).length;$('mt').innerHTML=`<div style="font-size:22px">${inPod===res.length?'전부 공명실에 올렸어요':inPod?`${inPod}개는 공명실에, ${res.length-inPod}개는 보관함에 넣었어요`:'공명실이 꽉 차서 보관함에 넣었어요'}</div><div class="row" style="justify-content:center;margin-top:14px;gap:14px"><button class="btn p" style="width:220px;height:56px;font-size:22px" onclick="closeOv();R.mix()"><img src="img/ui/mix.webp" alt="" style="width:34px;height:34px"> 계속 믹스</button><button class="btn g" style="width:220px;height:56px;font-size:22px" onclick="closeOv();go('hatch')"><img class="ic" src="img/ui/btn_wake.webp" alt=""> 공명실로</button></div>`},T0+res.length*TG+500)}
@@ -1094,10 +1110,10 @@ const hjK=k=>HJ.find(h=>h.k===k);
 R.hatch=()=>{cur();const st=HJ.filter(h=>h.pod==null);$('hjCap').textContent=st.length+' / 300';
   $('pods').innerHTML=Array.from({length:PODN},(_,i)=>{const h=HJ.find(x=>x.pod===i);if(!h)return `<button class="pod emp" onclick="podFill(${i})"><span class="pn2">${i+1}번 공명대</span><div class="pgl"><b>＋</b></div><span class="pt">비어 있어요</span><span class="pb2 w">혼정 올리기</span></button>`;
     const t=left(h),c=hgCost(h),tot=wakeTime(h.gr)||1,pr=Math.max(0,Math.min(100,100-(h.ready-NOW())/tot*100));
-    return `<div class="pod${t?'':' rdy'}" style="--gc:${GRB[h.gr]}"><span class="pn2">${GIMG(h.gr,24)} ${EL[h.el].e}</span><button class="pout" onclick="podOut(${h.k})" title="내리기">✕</button><div class="pgl">${hjHTML(h,92)}</div>${t?`<div class="pbar"><i style="width:${pr}%"></i></div><span class="pt">${t} 남음</span><button class="pb2 y" onclick="podHG(${h.k})"><img class="ic" src="img/ui/cur_hourglass.webp" alt=""> ${c}개로 바로</button>`:`<div class="pbar"><i style="width:100%"></i></div><span class="pt" style="color:#7dffb0">깨어날 준비 끝!</span><button class="pb2 g" onclick="hatchList([hjK(${h.k})],false)">깨우기</button>`}</div>`}).join('');
+    return `<div class="pod${t?'':' rdy'}" style="--gc:${GRB[h.gr]}"><span class="pn2">${GIMG(h.gr,24)} ${EL[h.el].e} ${SPI(h.id).n}</span><button class="pout" onclick="podOut(${h.k})" title="내리기">✕</button><div class="pgl">${hjHTML(h,92)}</div>${t?`<div class="pbar"><i style="width:${pr}%"></i></div><span class="pt">${t} 남음</span><button class="pb2 y" onclick="podHG(${h.k})"><img class="ic" src="img/ui/cur_hourglass.webp" alt=""> ${c}개로 바로</button>`:`<div class="pbar"><i style="width:100%"></i></div><span class="pt" style="color:#7dffb0">깨어날 준비 끝!</span><button class="pb2 g" onclick="hatchList([hjK(${h.k})],false)">깨우기</button>`}</div>`}).join('');
   if(!st.some(h=>h.k===HSEL))HSEL=st[0]?st[0].k:null;
   $('hjL').innerHTML=st.slice(0,16).map(h=>`<button class="hst${h.k===HSEL?' on':''}" onclick="HSEL=${h.k};R.hatch()">${hjHTML(h,58)}<span>${GIMG(h.gr,20)}</span></button>`).join('')||'<div style="grid-column:1/-1;padding:50px 0;text-align:center;color:var(--sub);font-size:17px">보관 중인 혼정이 없어요</div>';
-  const h=hjK(HSEL);$('hjD').innerHTML=h?`<div class="row" style="gap:10px;align-items:center">${hjHTML(h,54)}<div style="flex:1;text-align:left;font-size:16px;line-height:1.4">${GIMG(h.gr,24)} ${EL[h.el].e} ${h.el} 혼정<br><span style="font-size:13px;color:var(--sub)">얻은 곳: ${h.src} · 깨우는 데 ${wakeTime(h.gr)/60000}분</span></div></div>
+  const h=hjK(HSEL);$('hjD').innerHTML=h?`<div class="row" style="gap:10px;align-items:center">${hjHTML(h,54)}<div style="flex:1;text-align:left;font-size:16px;line-height:1.4">${GIMG(h.gr,24)} <b>${SPI(h.id).n}</b> 혼정<br><span style="font-size:14px">${EL[h.el].e} ${h.el} · ${SPI(h.id).role}</span><br><span style="font-size:13px;color:var(--sub)">얻은 곳: ${h.src} · 깨우는 데 ${wakeTime(h.gr)/60000}분</span></div></div>
    <div class="row" style="margin-top:8px;gap:8px"><button class="btn g" style="flex:1.4;height:46px;font-size:18px" onclick="podUp(${h.k})">공명대에 올리기</button><button class="btn sm${h.gr>=6||!GIFT?' off':''}" style="flex:1;height:46px" onclick="giftHJ()"><img class="ic" src="img/ui/btn_gift.webp" alt=""> 선물 (${GIFT}/3)</button></div>`:''};
 function podUp(k){const h=hjK(k);if(!h)return;if(!podPut(h)){toast('공명대가 꽉 찼어요');return}R.hatch()}
 function podFill(i){const h=hjK(HSEL)||HJ.find(x=>x.pod==null);if(!h){toast('보관함에 혼정이 없어요');return}h.pod=i;h.ready=NOW()+wakeTime(h.gr);R.hatch()}
@@ -1113,7 +1129,10 @@ function birth(h){const tal=rollTal(h.gr,h.floor);const per=rollPer();return mk(
 function hatchList(list,useHg){if(useHg){const c=list.reduce((s,h)=>s+hgCost(h),0);if(INV.hg<c){toast('공명 앰플가 모자라요');return}INV.hg-=c}
   const top=Math.max(...list.map(h=>h.gr)),hi=top>=4,T=hi?2600:1700;const born=list.map(h=>{HJ.splice(HJ.indexOf(h),1);return birth(h)});const ov=$('ov');
   ov.innerHTML=`<div class="wk${hi?' hi':''}" style="--gc:${GRB[top]};--t:${T}ms"><div class="wkr"></div><div class="wkr b"></div><div class="wkc">${list.map(h=>`<div class="wkh">${hjHTML(h,list.length>3?110:list.length>1?150:230)}</div>`).join('')}</div><i class="wkb"></i><i class="wkb d"></i><div class="wkt">${hi?'강한 공명이 느껴져요…':'혼정이 공명해요…'}</div></div>`;ov.classList.add('on');
-  if(hi)setTimeout(flash,T*.55);setTimeout(()=>{flash();const w=ov.querySelector('.wk');if(w)w.classList.add('bm');setTimeout(()=>gxFrom(born),420)},T)}
+  if(hi)setTimeout(flash,T*.55);setTimeout(()=>{flash();const w=ov.querySelector('.wk');if(w)w.classList.add('bm');setTimeout(()=>{if(born.length===1)wakeShow(born[0],()=>gxFrom(born));else gxFrom(born)},420)},T)}
+function wakeShow(u,cb){const s=S(u),ov=$('ov'),gc=GRB[s.gr];let done=0;const go=()=>{if(done)return;done=1;cb()};
+  ov.innerHTML=`<div class="wb g${s.gr}" style="--gc:${gc}"><div class="wbr"></div><div class="wbr b"></div><div class="wbg"></div>${Array.from({length:18},(_,i)=>`<i class="wbh" style="--a:${i*20+(i%2)*9}deg;--d:${(i%6)*.05}s;--s:${.7+(i%4)*.25}"></i>`).join('')}<div class="wbpad"></div><img class="wbi" src="${bodyURL(s)}" alt=""><div class="wbn"><div>${GIMG(s.gr,46)}</div><b>${s.n}</b><span>${EL[s.el].e} ${s.el} · ${s.role}</span></div><div class="wbt">화면을 누르면 넘어가요</div></div>`;
+  flash();if(s.gr>=4)setTimeout(flash,260);ov.querySelector('.wb').onclick=go;setTimeout(go,s.gr>=4?4200:3000)}
 function gxFrom(born){born.forEach(u=>{u.po=0;gFit(u)});const res=born.map(u=>{const s=S(u);return {u,s,nw:U.filter(x=>x.id===s.id).length<=1,fin:0}});GX={res,n:res.length,top:Math.max(...res.map(r=>r.s.gr)),done:0,mode:'hatch'};gxDone()}
 const grow5=u=>Math.round(u.g.slice(1).reduce((a,b)=>a+b,0)/5);
 function labHint(u){const s=S(u);const r=ROOMS.find(r=>!r.lock&&r.els.includes(s.el));return r?`🏭 연구동 추천: ${r.n}에 두면 같은 속성 +20%`:''}
