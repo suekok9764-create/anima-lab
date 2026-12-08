@@ -45,7 +45,9 @@ b{font-weight:400}
 .cur{display:flex;align-items:center;gap:6px;height:40px;padding:0 6px 0 10px;border-radius:20px;background:rgba(20,14,32,.85);border:2px solid #0e0a16;color:#fff;font-size:19px}
 .cur b{min-width:44px;text-align:right;padding-right:6px}
 .cur .pl{width:28px;height:28px;border-radius:50%;background:var(--green);border:2px solid #fff;font-size:18px;line-height:22px;text-align:center}
-.mini{position:absolute;z-index:3;display:none;transform-origin:50% 100%;animation:mnb 2.2s ease-in-out infinite;filter:drop-shadow(0 6px 5px rgba(10,20,30,.35));cursor:pointer}.mini.act{animation:mna .5s ease-out}@keyframes mnb{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-3px) scaleY(1.025)}}@keyframes mna{0%{transform:translateX(-10px) rotate(-6deg)}35%{transform:translateX(22px) rotate(5deg) scale(1.06)}100%{transform:translateX(0)}}
+.mini{position:absolute;z-index:3;display:none;cursor:pointer;filter:drop-shadow(0 6px 5px rgba(10,20,30,.35))}.mini .mb{height:100%;display:block;position:relative;transform-origin:50% 100%;animation:mnb 2.2s ease-in-out infinite}.mini.act .mb{animation:mna .5s ease-out}.mini .hs{position:absolute;opacity:.78;pointer-events:none;animation:hsf 2.6s ease-in-out infinite}.mini.act .hs{animation:hsa .5s ease-out}
+@keyframes mnb{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-3px) scaleY(1.025)}}@keyframes mna{0%{transform:translateX(-10px) rotate(-6deg)}35%{transform:translateX(22px) rotate(5deg) scale(1.06)}100%{transform:translateX(0)}}
+@keyframes hsf{0%,100%{translate:0 0;opacity:.7}50%{translate:0 -4px;opacity:.9}}@keyframes hsa{0%{scale:1}40%{scale:1.28;opacity:1}100%{scale:1}}
 #art{position:absolute;left:280px;top:0;width:720px;height:720px;background-size:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 110px,#000 610px,transparent 720px);mask-image:linear-gradient(90deg,transparent 0,#000 110px,#000 610px,transparent 720px);transition:opacity .4s;cursor:pointer}
 #prof{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px 0 4px;border-radius:26px;background:rgba(20,14,32,.85);border:2px solid #0e0a16;color:#fff}
 #prof .av{width:44px;height:44px;border-radius:50%;background:#fff center/cover;border:2.5px solid var(--gold)}
@@ -521,7 +523,7 @@ button.hx:hover{transform:scale(1.06);z-index:2}
   <div class="bgb" id="mBl" style="filter:blur(12px) brightness(.8) saturate(1.05)"></div>
   <div class="grid"></div>
   <div id="art" onclick="openDet(REP)" style="cursor:pointer"></div>
-  <img id="mMini" class="mini" alt="" style="left:742px;top:452px;height:170px" onclick="miniAct(this)">
+  <div id="mMini" class="mini" style="left:770px;top:478px;height:140px" onclick="miniAct(this)"></div>
   <div class="top">
     <div id="prof"><div class="av" id="pAv"></div><div><b>썬제로 <span style="color:#cfe0df">연구소장 Lv.27</span></b><div class="xp"><i></i></div></div></div>
     <div class="sp"></div>
@@ -609,7 +611,7 @@ button.hx:hover{transform:scale(1.06);z-index:2}
   <div id="dEmo" style="position:absolute;left:150px;top:150px;font-size:260px;display:none"></div>
   <div class="top"><button class="back" onclick="go(LAST)">◀</button><span class="ttl">아니마 정보</span><div class="sp"></div><button class="btn sm" id="dRep" onclick="REP=DID;toast('메인 대표 아니마로 정했어요');R.det()"></button><button class="btn sm" id="dLock" onclick="togLock()"></button></div>
   <div id="dName" style="position:absolute;left:24px;top:440px;color:#fff;text-shadow:0 3px 0 #0e0a16,2px 0 #0e0a16,-2px 0 #0e0a16"></div>
-  <img id="dMini" class="mini" alt="" style="left:470px;top:410px;height:180px" onclick="miniAct(this)">
+  <div id="dMini" class="mini" style="left:455px;top:450px;height:140px" onclick="miniAct(this)"></div>
   <canvas id="dDot" width="160" height="160" style="position:absolute;left:470px;top:520px;width:160px;height:160px;image-rendering:pixelated"></canvas>
   <div class="pn dk" id="dStrip" style="position:absolute;left:18px;right:18px;bottom:10px;height:96px;display:flex;align-items:center;gap:8px;padding:0 10px"><button class="btn sm" id="dPv">◀</button><div id="dFaces" style="flex:1;display:flex;gap:8px;justify-content:center"></div><button class="btn sm" id="dNx">▶</button><button class="btn sm" onclick="go('list')">전체</button></div>
   <div class="pn" style="position:absolute;left:652px;top:72px;width:612px;height:532px">
@@ -988,8 +990,9 @@ function hgCost(h){const t=h.ready-NOW();return t<=0?0:Math.max(1,Math.ceil(t/60
 
 /* ===== 메인 ===== */
 let REP=(U.find(x=>x.id==='ma')||U[3]).u;
-const MINI=new Set(['ma','mm','st']);function miniSet(el,id){if(!el)return;if(MINI.has(id)){el.dataset.id=id;el.src='img/sd2/'+id+'_i.webp';el.style.display='block'}else el.style.display='none'}
-function miniAct(el){const id=el.dataset.id;if(!id||el.classList.contains('act'))return;el.src='img/sd2/'+id+'_a.webp';el.classList.add('act');setTimeout(()=>{el.classList.remove('act');el.src='img/sd2/'+id+'_i.webp'},520);if(event)event.stopPropagation()}
+const MINI=new Set(['ma','mm','st']);const MHS={mm:[['hs_mm',-30,-2,72,0,0]],st:[['hs_st',-48,2,78,1,0],['hs_st2',-44,36,70,1,.8],['hs_st',36,16,72,0,1.5]]};
+function miniSet(el,id){if(!el)return;if(!MINI.has(id)){el.style.display='none';return}el.dataset.id=id;el.innerHTML=(MHS[id]||[]).map(h=>`<img class="hs" alt="" src="img/sd2/${h[0]}.webp" style="left:${h[1]}%;top:${h[2]}%;width:${h[3]}%;${h[4]?'transform:scaleX(-1);':''}animation-delay:-${h[5]}s">`).join('')+`<img class="mb" alt="" src="img/sd2/${id}_i.webp">`;el.style.display='block'}
+function miniAct(el){const id=el.dataset.id,m=el.querySelector('.mb');if(!id||!m||el.classList.contains('act'))return;m.src='img/sd2/'+id+'_a.webp';el.classList.add('act');setTimeout(()=>{el.classList.remove('act');m.src='img/sd2/'+id+'_i.webp'},520);if(window.event)event.stopPropagation()}
 function setRep(uid){REP=uid;const u=byU(uid),s=S(u);miniSet($('mMini'),s.id);$('art').style.backgroundImage=`url(${art(u)})`;$('mBl').style.backgroundImage=`url(${art(u)||blur(u)})`;$('pAv').style.backgroundImage=`url(${faceURL(s)})`;
   $('nSt').innerHTML=starsImg(u.star,MAXS(s.gr),30);$('nNo').textContent='표본 No.'+String(SP.indexOf(s)+1).padStart(3,'0');$('nGr').innerHTML=GIMG(s.gr,24);$('nN').innerHTML=`<span class="lvb" style="height:38px;padding:0 9px 0 7px;display:inline-flex;vertical-align:middle;margin-right:8px"><small style="font-size:14px">Lv</small>${NUM(u.lv,24)}</span><span style="vertical-align:middle">${s.n}</span>`;$('nT').textContent=MOT[s.n]||s.t;
   $('nC').innerHTML=`${CBE(s.el,28)}${CBR(s.role,28)}${TIMG(u.tal,28)}<span class="ngr">성장 ${LIMG(rGr(Math.round(gg(u).hp)),24)}<small>/</small>${LIMG(rGr(Math.round(gg(u).av)),24)}</span>`;
@@ -1242,7 +1245,7 @@ R.det=()=>{const u=byU(DID);if(!u){go('list');return}detStrip();const s=S(u),a=a
   $('dLock').innerHTML=u.lock?'<img class="ic" src="img/ui/icon_lock.webp" alt=""> 잠김':'<img class="ic" src="img/ui/icon_lock.webp" alt="" style="opacity:.4"> 잠금';
   $('dName').innerHTML=`<div>${starsImg(u.star,MAXS(s.gr),28)}</div><div style="display:flex;align-items:center;gap:12px;margin-top:2px"><div class="lvb"><small>Lv</small>${NUM(u.lv,34)}<em>/</em><span class="lvmx">${NUM(LVCAP[u.star],24)}</span></div><div style="font-size:44px;line-height:1.05">${s.n}</div></div><div class="lvbar"><i style="width:${Math.min(100,u.lv/LVCAP[u.star]*100)}%"></i></div><div class="motl"><small>${MOT[s.n]?'모티브':s.t==='마루 형제'?'계열':LOOK[s.id]?'특징':'계열'}</small>${MOT[s.n]||(s.t==='마루 형제'?'마루 형제 · 용 8형제':LOOK[s.id]||s.t)}</div>`;
   const c=$('dDot').getContext('2d');c.clearRect(0,0,160,160);c.imageSmoothingEnabled=false;const i=s.img&&IMG[s.img];if(i){const k=Math.min(150/i.width,150/i.height);c.drawImage(i,(160-i.width*k)/2,160-i.height*k,i.width*k,i.height*k)}
-  miniSet($('dMini'),s.id);$('dMini').style.left=a?'470px':'220px';$('dMini').style.top=a?'410px':'230px';
+  miniSet($('dMini'),s.id);$('dMini').style.left=a?'455px':'240px';$('dMini').style.top=a?'450px':'300px';
   $('dDot').style.display=s.img&&!MINI.has(s.id)?'block':'none';$('dDot').style.left=a?'470px':'220px';$('dDot').style.top=a?'420px':'200px';$('dDot').style.width=$('dDot').style.height=a?'160px':'260px';
   const T=[['info','정보'],['skill','스킬'],['equip','장착'],['star','별'],['awk','각성']];
   $('dTabs').innerHTML=T.map(t=>`<button class="tab${DTAB===t[0]?' on':''}" data-t="${t[0]}">${t[1]}</button>`).join('')+`<span style="flex:1"></span><span style="display:flex;align-items:center;gap:6px">${GIMG(s.gr,32)}${CBE(s.el,34)}${CBR(s.role,34)}</span>`;
