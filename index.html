@@ -734,7 +734,7 @@ const MAXS=g=>g<=3?5:7;
 const LVCAP={1:30,2:35,3:40,4:42,5:45,6:48,7:50};
 const TAL=['미숙','평범','무난','준수','우수','비범','천재'];
 const TALP={1:[22,26,26,15,7,3.7,.3],2:[17,23,26,18,10,5.5,.5],3:[13,19,25,23,12,7.3,.7],4:[8,14,22,29,17,9,1],5:[5,10,17,31,22,12.5,2.5],6:[3,7,14,31,26,15.5,3.5],7:[1,4,10,32,30,20,3]};
-const LET=['F','E','D','C','B','A','S','SS','SSS'];
+const LET=['F','E','D','C','B','A','S','SS','SSS','EX'];
 const lc=i=>'g'+LET[i].replace('SSS','S3').replace('SS','S2');
 const RK={'탱커형':'guard','근접형':'warrior','원거리형':'archer','암살형':'assassin','지원형':'support'};const ROLE={};for(const k in RK)ROLE[k]=`<img class="ic" src="img/ui/role_${RK[k]}.webp" alt="">`;
 const STN=['체력','물리공격','물리방어','마법공격','마법방어','속도'];
@@ -1252,7 +1252,7 @@ R.det=()=>{const u=byU(DID);if(!u){go('list');return}detStrip();const s=S(u),a=a
   const c=$('dDot').getContext('2d');c.clearRect(0,0,160,160);c.imageSmoothingEnabled=false;const i=s.img&&IMG[s.img];if(i){const k=Math.min(150/i.width,150/i.height);c.drawImage(i,(160-i.width*k)/2,160-i.height*k,i.width*k,i.height*k)}
   miniSet($('dMini'),s.id);$('dMini').style.left=a?'455px':'240px';$('dMini').style.top=a?'450px':'300px';
   $('dDot').style.display=s.img&&!MINI.has(s.id)?'block':'none';$('dDot').style.left=a?'470px':'220px';$('dDot').style.top=a?'420px':'200px';$('dDot').style.width=$('dDot').style.height=a?'160px':'260px';
-  const T=[['info','정보'],['skill','스킬'],['equip','장착'],['star','별'],['awk','각성']];
+  const T=[['info','정보'],['skill','스킬'],['inj','인자'],['equip','장착'],['star','별'],['awk','각성']];
   $('dTabs').innerHTML=T.map(t=>`<button class="tab${DTAB===t[0]?' on':''}" data-t="${t[0]}">${t[1]}</button>`).join('')+`<span style="flex:1"></span><span style="display:flex;align-items:center;gap:6px">${GIMG(s.gr,32)}${CBE(s.el,34)}${CBR(s.role,34)}</span>`;
   $('dTabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{DTAB=b.dataset.t;R.det()});
   const B=$('dBody');
@@ -1260,6 +1260,7 @@ R.det=()=>{const u=byU(DID);if(!u){go('list');return}detStrip();const s=S(u),a=a
     <div class="lab" style="margin-top:10px">${statTbl(u)}</div>
     <div class="sec" style="margin-top:8px">성격</div><div style="font-size:21px;margin-top:6px">${PIMG(u.per[0],36)} ${PTIER(u.per[1],30)} <span style="font-size:16px;color:var(--sub)">${u.per[2]}</span></div>`}
   else if(DTAB==='skill'){const l=skillList(u);while(u.sk.length<3)u.sk.push(1);B.innerHTML=`<div style="display:flex;flex-direction:column;gap:5px">${l.map((x,i)=>skillBox(u,i,x)).join('')}</div><div style="font-size:13px;color:var(--sub);margin-top:6px;white-space:nowrap">${s.gr<=3?'일반~희귀는 스킬 3개 · 패시브 없음':s.gr<=5?'영웅·전설은 3★·5★에 기본 스킬이 열려요':s.gr===6?'신화는 3★에 스킬2 개방, 5★에 스킬1 각성':'태초는 처음부터 다 열려 있고 3★·5★에 각성'} · 피해량은 스킬 강화로</div>`}
+  else if(DTAB==='inj'){B.innerHTML=injTab(u)}
   else if(DTAB==='equip'){const q=EQ[s.el];B.innerHTML=`<div class="row" style="margin-top:4px;align-items:stretch">${[['보주',q[0],'속성 보주로 능력치를 올려요'],['각인',q[1],'전투 버릇을 하나 더해요']].map(x=>`<div class="pn fl0" style="flex:1;padding:12px;text-align:center"><div class="sec" style="justify-content:center">${x[0]} 1칸</div><div style="width:110px;height:110px;margin:12px auto 8px;border-radius:20px;background:var(--pn2);border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:62px">${ICO(x[1].split(' ')[0],92)}</div><div style="font-size:20px">${x[1].slice(x[1].indexOf(' ')+1)}</div><div style="font-size:14px;color:var(--sub);margin:4px 0 10px">${x[2]}</div><div class="row" style="justify-content:center"><button class="btn sm" onclick="toast('해제 (시안)')">해제</button><button class="btn b sm" onclick="go('bag')">바꾸기</button></div></div>`).join('')}</div><div style="font-size:15px;color:var(--sub);margin-top:12px;text-align:center">장비는 보주 1칸, 각인 1칸이 전부예요</div>`}
   else if(DTAB==='star'){const mx=MAXS(s.gr),dups=U.filter(x=>x.id===u.id&&x!==u),full=u.star>=mx,hi=s.gr>=6;
     const track=Array.from({length:mx},(_,k)=>k+1).map(n=>`<div style="flex:1;text-align:center;padding:6px 2px;border-radius:10px;border:2px solid var(--ink);background:${n<=u.star?(n===7?'#fff1b0':'#efe9f8'):'#fff'};${n===u.star+1?'box-shadow:0 0 0 3px #ffd84a':''}"><div class="stars" style="font-size:15px">${n}★</div><div style="font-size:12px;line-height:1.2;white-space:nowrap">${stl(s.gr,n)}</div><div style="font-size:11px;color:var(--sub)">Lv.${LVCAP[n]}</div></div>`).join('');
@@ -1329,7 +1330,7 @@ R.team=()=>{const cells=[];for(let r=0;r<3;r++)for(let c=2;c>=0;c--)cells.push(r
   const n=BD.filter(x=>x).length;$('tCnt').textContent=n+' / 6';
   const cnt={};BD.filter(x=>x).forEach(id=>{const e=S(byU(id)).el;cnt[e]=(cnt[e]||0)+1});
   $('syn').innerHTML=(lead?`<span class="chip" style="background:#4a3d1e">👑 리더 ${S(lead).n}: ${S(lead).el} 아군 공격력 +12%</span>`:'<span class="chip">👑 리더 스킬 가진 아니마가 없어요</span>')+Object.keys(cnt).map(e=>`<span class="chip">${EL[e].e} ${e} ${cnt[e]}</span>`).join('')+(BD.some(x=>x&&byU(x).id==='te')?'<span class="chip" style="background:#1f3a28">🍃 쌍엽수호: 옆 칸 아군은 높은 공격력 + 낮은 쪽 20%</span>':'')+(BD.some(x=>x&&byU(x).id==='lu')?'<span class="chip" style="background:#3f2228"><img class="ic" src="img/ui/icon_rival.webp" alt=""> 숙적 심판휘익을 만나면 서로 피해 +30%</span>':'');
-  $('tPow').textContent=BD.filter(x=>x).reduce((t,id)=>t+STN.reduce((a,_,k)=>a+statV(byU(id),k),0),0).toLocaleString()};
+  $('tPow').textContent=BD.filter(x=>x).reduce((t,id)=>t+STN.reduce((a,_,k)=>a+finalV(byU(id),k),0),0).toLocaleString()};
 
 /* ===== 가방 ===== */
 const ICO=(t,sz)=>t[0]==='@'?`<img src="img/ui/${t.slice(1)}.webp" alt="" style="width:${sz}px;height:${sz}px;object-fit:contain">`:t;
@@ -1553,6 +1554,52 @@ function freeHon(){}
 function showRate(){}
 
 
+/* ===== 인자 (캡슐 장비 6칸) ===== */
+const INJ_SLOT=['외피','심장','신경','마력','근력','감각'],INJ_MAIN=[2,0,5,4,-1,-1];
+const INJ_SET=[['맹수','#e2575c','물리·마법 공격 +8%','치명타 피해 +25%',[[1,8],[3,8]]],['거북','#3fa860','체력 +10%','전투 시작 때 보호막 (최대 체력 15%)',[[0,10]]],['질풍','#3f9fd8','속도 +6%','궁극기 게이지가 15% 빨리 참',[[5,6]]],['현자','#d9a21c','물리·마법 방어 +10%','받는 회복 +20%',[[2,10],[4,10]]]];
+const INJ_FX=[['궁극기를 쓰면 6초간 공격 속도 +20%','체력 50% 이하인 적에게 피해 +15%','첫 공격이 반드시 치명타','기본 공격 5번째마다 추가타','혼자 남으면 공격 +30%','체력이 가득 찬 적에게 피해 +12%'],['전투 시작 때 궁극기 게이지 25%','궁극기로 적을 쓰러뜨리면 게이지 30% 돌려받음','치명타 확률 +8%','회피 +6%','전투 60초가 지나면 속도 +25%','마지막 웨이브에서 받는 피해 -10%']];
+const INJ_GC=['','#9aa3ad','#4caf6a','#3f86d8','#9b59d0','#f0a020'],INJ_P0=[0,3,4,5,6.5,8],INJ_F0=[0,2,3,3.5,4.5,5],INJ_SUBN=[0,1,2,2,3,4];
+let INJ=[],IJID=1;
+const injR=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function injNew(g,slot){if(slot==null)slot=injR(0,5);if(!g){const r=Math.random();g=r<.4?1:r<.7?2:r<.9?3:r<.98?4:5}
+  const core=slot>=4,k=core?(slot===4?(Math.random()<.5?1:3):[0,1,3,5][injR(0,3)]):INJ_MAIN[slot];
+  const pct=core?(slot===5?1:Math.random()<.4?1:0):(Math.random()<.2?1:0);
+  const it={i:IJID++,s:slot,st:core?-1:injR(0,3),g,L:0,m:[k,pct],sub:[],fx:core?injR(0,5):-1,o:0};
+  const used=[k+'_'+pct];while(it.sub.length<INJ_SUBN[g]){const sk=injR(0,5),sp=Math.random()<.3?1:0;if(used.includes(sk+'_'+sp))continue;used.push(sk+'_'+sp);it.sub.push([sk,sp,sp?injR(2,5):injR(1,4)])}
+  INJ.push(it);return it}
+const injMV=it=>{const k=it.m[0],v=(it.m[1]?INJ_P0[it.g]:INJ_F0[it.g])*(1+it.L/6)*(it.m[1]&&k===5?.5:1);return it.m[1]?Math.round(v*10)/10:Math.round(v)};
+const injOf=u=>INJ.filter(x=>x.o===u.u);
+const injSets=u=>{const c=[0,0,0,0];injOf(u).forEach(x=>{if(x.st>=0)c[x.st]++});return c};
+function injBonus(u){const f=[0,0,0,0,0,0],p=[0,0,0,0,0,0];injOf(u).forEach(it=>{(it.m[1]?p:f)[it.m[0]]+=injMV(it);it.sub.forEach(b=>{(b[1]?p:f)[b[0]]+=b[2]})});injSets(u).forEach((n,i)=>{if(n>=2)INJ_SET[i][4].forEach(e=>p[e[0]]+=e[1])});return {f,p}}
+const finalV=(u,k)=>{const b=injBonus(u);return Math.round(statV(u,k)*(1+b.p[k]/100)+b.f[k])};
+const injLine=(k,pct,v)=>`${STN[k]} +${v}${pct?'%':''}`;
+const injIco=it=>it.st>=0?`img/inj/s${it.st}_${it.s}.webp`:`img/inj/c${it.s-4}_${it.fx%4}.webp`;
+const injName=it=>(it.m[1]?'순수 ':'')+(it.st>=0?INJ_SET[it.st][0]+' ':'')+INJ_SLOT[it.s]+' 인자';
+const injBox=(it,sz)=>`<span style="position:relative;display:inline-flex;width:${sz}px;height:${sz}px;border-radius:${sz*.2}px;border:3px solid ${INJ_GC[it.g]};background:radial-gradient(circle at 50% 40%,${INJ_GC[it.g]}55,#241c33);align-items:center;justify-content:center;box-shadow:${it.m[1]?'0 0 10px #fff9':'none'}"><img src="${injIco(it)}" alt="" style="width:${sz*.86}px;height:${sz*.86}px;object-fit:contain">${it.L?`<b style="position:absolute;right:3px;bottom:0;font-size:${sz*.2}px;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000">+${it.L}</b>`:''}</span>`;
+const injCost=it=>150*it.g*(it.L+1);
+function injUp(id,uid,slot){const it=INJ.find(x=>x.i===id);if(!it||it.L>=15)return;const c=injCost(it);if(INV.gold<c){toast('골드가 모자라요');return}INV.gold-=c;it.L++;let msg='강화 +'+it.L;if(it.L%3===0&&it.sub.length){const b=it.sub[injR(0,it.sub.length-1)],a=b[1]?injR(2,5):injR(1,4);b[2]+=a;msg+=' · '+injLine(b[0],b[1],'+'+a).replace('++','+')+' 올랐어요!'}toast(msg);saveGame();injPop(uid,slot,id);R.det()}
+function injSet(id,uid,slot){const it=INJ.find(x=>x.i===id);if(!it)return;if(it.o===uid)it.o=0;else{INJ.forEach(x=>{if(x.o===uid&&x.s===it.s)x.o=0});it.o=uid}saveGame();injPop(uid,slot,id);R.det()}
+function injSell(id,uid,slot){const it=INJ.find(x=>x.i===id);if(!it)return;INJ.splice(INJ.indexOf(it),1);INV.gold+=80*it.g*(1+it.L);toast('분해해서 골드를 받았어요');saveGame();injPop(uid,slot);R.det()}
+function injPop(uid,slot,sel){const u=byU(uid);const old=$('ijP');if(old)old.remove();const d=document.createElement('div');d.id='ijP';d.style.cssText='position:absolute;inset:0;z-index:60;background:rgba(15,8,28,.72);display:flex;align-items:center;justify-content:center';d.onclick=e=>{if(e.target===d)d.remove()};
+  const L=INJ.filter(x=>x.s===slot).sort((a,b)=>(b.o===uid)-(a.o===uid)||b.g-a.g||b.m[1]-a.m[1]||b.L-a.L);const cur=L.find(x=>x.i===sel)||L[0];
+  const list=L.length?L.map(x=>{const ow=x.o&&x.o!==uid?byU(x.o):null;return `<div onclick="injPop(${uid},${slot},${x.i})" style="display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:9px;cursor:pointer;border:2px solid ${cur&&cur.i===x.i?'#ffd43b':'transparent'};background:${cur&&cur.i===x.i?'#ffffff18':'#ffffff08'}">${injBox(x,54)}<div style="flex:1;min-width:0"><div style="font-size:17px;color:${INJ_GC[x.g]};white-space:nowrap">${GRN[x.g]} · ${injName(x)}</div><div style="font-size:15px">${injLine(x.m[0],x.m[1],injMV(x))}</div></div>${x.o===uid?'<b style="font-size:14px;color:#7ee08a">장착 중</b>':ow?`<small style="font-size:13px;color:#aaa">${S(ow).n}</small>`:''}</div>`}).join(''):`<div style="padding:40px 10px;text-align:center;color:#bbb;font-size:17px">${INJ_SLOT[slot]} 인자가 아직 없어요</div>`;
+  const det=cur?`<div style="text-align:center">${injBox(cur,104)}</div><div style="font-size:20px;text-align:center;margin-top:6px;color:${INJ_GC[cur.g]}">${GRN[cur.g]} · ${injName(cur)}</div>
+   <div style="margin-top:8px;padding:7px 10px;border-radius:9px;background:#ffffff12;font-size:19px">주 능력 <b style="color:#ffd43b">${injLine(cur.m[0],cur.m[1],injMV(cur))}</b>${cur.L<15?` <small style="color:#aaa">→ +15 때 ${cur.m[1]?Math.round((cur.m[1]?INJ_P0[cur.g]:0)*3.5*(cur.m[0]===5?.5:1)*10)/10+'%':Math.round(INJ_F0[cur.g]*3.5)}</small>`:''}</div>
+   <div style="margin-top:6px;font-size:16px;line-height:1.5">${cur.sub.map(b=>`<div>· ${injLine(b[0],b[1],b[2])}</div>`).join('')||'<div style="color:#aaa">부가 능력 없음</div>'}</div>
+   ${cur.st>=0?`<div style="margin-top:6px;font-size:14px;color:${INJ_SET[cur.st][1]};line-height:1.45"><b>${INJ_SET[cur.st][0]} 세트</b><br>2개: ${INJ_SET[cur.st][2]}<br>4개: ${INJ_SET[cur.st][3]}</div>`:`<div style="margin-top:6px;font-size:15px;color:#ffd9a0;line-height:1.4"><b>고유 효과</b><br>${INJ_FX[cur.s-4][cur.fx]}</div>`}
+   <div style="display:flex;gap:6px;margin-top:10px;justify-content:center"><button class="btn b sm" onclick="injSet(${cur.i},${uid},${slot})">${cur.o===uid?'해제':'장착'}</button><button class="btn sm" onclick="injUp(${cur.i},${uid},${slot})" ${cur.L>=15?'disabled':''}>${cur.L>=15?'최대':'강화 '+injCost(cur).toLocaleString()+'골드'}</button>${cur.o?'':`<button class="btn sm" onclick="injSell(${cur.i},${uid},${slot})">분해</button>`}</div>
+   <div style="font-size:13px;color:#aaa;text-align:center;margin-top:6px">3단계마다 부가 능력 하나가 랜덤으로 올라요</div>`:'';
+  d.innerHTML=`<div style="width:900px;height:560px;background:#2b2140;border:3px solid #14091f;border-radius:16px;color:#fff;display:flex;flex-direction:column;overflow:hidden"><div style="display:flex;align-items:center;padding:8px 14px;background:#3a2c57;font-size:21px">${INJ_SLOT[slot]} 인자 고르기 <small style="font-size:14px;color:#bbb;margin-left:10px">${slot>=4?'핵심 칸 · 인자마다 고유 효과':'기본 칸 · 같은 계열 2개·4개로 세트 효과'}</small><span style="flex:1"></span><button class="btn sm" onclick="$('ijP').remove()">닫기</button></div><div style="flex:1;display:flex;min-height:0"><div style="flex:1.15;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:4px">${list}</div><div style="flex:1;padding:12px 14px;border-left:2px solid #14091f;overflow-y:auto">${det}</div></div></div>`;
+  $('ov').parentNode.appendChild(d)}
+function injTab(u){const eq=injOf(u),c=injSets(u),ord=[4,0,1,5,2,3];
+  const slots=ord.map(sl=>{const it=eq.find(x=>x.s===sl);return `<div onclick="injPop(${u.u},${sl})" style="cursor:pointer;text-align:center;padding:5px 2px;border-radius:12px;background:${sl>=4?'#ffd43b1c':'#ffffff0d'};border:2px ${it?'solid':'dashed'} ${sl>=4?'#ffd43b88':'#ffffff33'}">${it?injBox(it,70):`<span style="display:inline-flex;width:70px;height:70px;border-radius:14px;background:#0003;align-items:center;justify-content:center;font-size:34px;color:#fff5">+</span>`}<div style="font-size:14px;margin-top:2px;white-space:nowrap">${INJ_SLOT[sl]}${sl>=4?' ★':''}</div><div style="font-size:13px;color:#ffd43b;height:17px;white-space:nowrap">${it?injLine(it.m[0],it.m[1],injMV(it)).replace('물리','물').replace('마법','마'):''}</div></div>`}).join('');
+  const sets=c.map((n,i)=>n?`<div style="font-size:14px;line-height:1.4;color:${n>=2?INJ_SET[i][1]:'#999'}"><b>${INJ_SET[i][0]} ${n}/4</b> ${n>=2?'· '+INJ_SET[i][2]:''}${n>=4?' · '+INJ_SET[i][3]:''}</div>`:'').join('')||'<div style="font-size:14px;color:#999">같은 계열을 2개·4개 끼면 세트 효과가 켜져요</div>';
+  const fx=eq.filter(x=>x.s>=4).map(x=>`<div style="font-size:14px;color:#ffd9a0;line-height:1.4">★ ${INJ_FX[x.s-4][x.fx]}</div>`).join('');
+  const b=injBonus(u);
+  const st=STN.map((n,k)=>{const b0=statV(u,k),v=finalV(u,k),g0=rGr(Math.round(rateV(u,k))),g1=rGrX(Math.round(v/stdV(u,k)*100));return `<div style="display:flex;align-items:center;gap:4px;font-size:15px;height:27px;white-space:nowrap"><b style="width:66px;color:${STC[k]}">${n}</b><span style="width:92px">${b0}${v>b0?` <b style="color:#7ee08a">+${v-b0}</b>`:''}</span>${LIMG(g0,24)}${g1>g0?`<span style="color:#7ee08a">▶</span>${LIMG(g1,g1===9?30:24)}`:''}</div>`}).join('');
+  return `<div style="display:flex;gap:10px"><div style="flex:1.25"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${slots}</div><div style="margin-top:7px">${sets}${fx}</div></div><div class="pn fl0" style="flex:1;padding:6px 10px;background:#3a3122"><div style="font-size:14px;color:var(--sub)">능력치 · 인자로 오른 등급</div>${st}</div></div>
+  <div style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="font-size:13px;color:var(--sub);flex:1">★ 근력·감각은 핵심 칸 · 맑은 '순수 인자'는 %로 올라요 · 160%를 넘기면 EX</span><button class="btn sm" style="height:34px;font-size:14px" onclick="for(let i=0;i<6;i++)injNew();saveGame();toast('시험용 인자 6개를 받았어요');R.det()">시험용 인자 6개 받기</button></div>`}
+
 /* ===== 재능 · 성장 설명 창 ===== */
 const TALM=[.85,.90,.95,1,1.04,1.08,1.13],TALR=['11점 이하','12 ~ 14점','15 ~ 17점','18 ~ 20점','21 ~ 23점','24 ~ 26점','27점 이상'];
 function gFit(u){const lo=[0,12,15,18,21,24,27][u.tal],hi=[11,14,17,20,23,26,36][u.tal],g=u.g.map(v=>Math.min(6,v));let sm=g.reduce((x,y)=>x+y,0),n=0;while(sm>hi&&n++<99){const i=g.indexOf(Math.max(...g));g[i]--;sm--}while(sm<lo&&n++<199){const c=g.map((v,i)=>v<6?i:-1).filter(i=>i>=0);const i=c[Math.floor(Math.random()*c.length)];g[i]++;sm++}u.g=g}
@@ -1560,6 +1607,7 @@ const STC=['#e2575c','#f08a1c','#3f86d8','#9b59d0','#2bb39a','#36b058'];
 const stdV=(u,k)=>base1(S(u),k)*(1+(u.lv-1)*GRW)*SM[u.star];
 const rateV=(u,k)=>statV(u,k)/stdV(u,k)*100;
 const rGr=r=>r>=123?8:r>=118?7:r>=113?6:r>=108?5:r>=104?4:r>=100?3:r>=95?2:r>=90?1:0;
+const rGrX=r=>r>=160?9:rGr(r);
 const gg=u=>{const r=STN.map((n,k)=>rateV(u,k));const a=(r[1]+r[2]+r[3]+r[4]+r[5])/5;return {hp:r[0],av:a,all:(r[0]+a*5)/6}};
 function growPop(uid){const u=byU(uid),s=S(u);const old=$('grP');if(old)old.remove();const d=document.createElement('div');d.id='grP';d.className='lab';d.onclick=e=>{if(e.target===d)d.remove()};
   const rows=STN.map((n,k)=>{const st=stdG(u,k)+perG(u,k),my=growV(u,k),df=my-st,pc=(lrOf(u,k)-1)*100;const w=Math.min(100,Math.abs(pc)/6*100);return `<div class="grr" style="--c:${STC[k]}"><b class="nm">${n}</b><span><b>+${stdG(u,k).toFixed(2)}</b>${perPct(u,k)?` <small style="color:#9b59d0">성격 +${perG(u,k).toFixed(2)}</small>`:''}</span><span><b>${u.lv>1?'+'+my.toFixed(2):'-'}</b></span><span class="cmp">${u.lv>1?`<span class="half l"><i style="width:${pc<0?w:0}%"></i></span><span class="half r"><i style="width:${pc>0?w:0}%"></i></span>`:''}</span><span class="${df>=0?'up':'dn'}" style="font-size:16px">${u.lv>1?(df>=0?'▲ +':'▼ ')+df.toFixed(2):''}</span></div>`}).join('');
@@ -1571,7 +1619,7 @@ function growPop(uid){const u=byU(uid),s=S(u);const old=$('grP');if(old)old.remo
    <div style="text-align:center;margin-top:10px"><button class="tbtn" onclick="$('grP').remove()"><span>닫기</span></button></div></div></div>`;$('ov').parentNode.appendChild(d)}
 function statTbl(u){const tb=TM[u.tal]*100,g=gg(u);
   return `<div class="stt"><div class="sth"><span>항목</span><span>능력치</span><span>레벨당 성장치 <i class="qm" onclick="event.stopPropagation();growPop(${u.u})">?</i></span><span>성장률 (준수 100%)</span><span>등급</span></div>
-  ${STN.map((n,k)=>{const v=statV(u,k),d=v-Math.round(stdV(u,k)),r=rateV(u,k),pp=perPct(u,k),gr=rGr(Math.round(r)),lr=lrOf(u,k),ar=lr>1.005?'▲':lr<.995?'▼':'';return `<div class="str" style="--c:${STC[k]}"><b class="nm">${n}</b><span class="vv"><b>${v.toLocaleString()}</b> <small class="${d>=0?'up':'dn'}">(${d>=0?'+':''}${d})</small></span><span class="gw"><b>+${stdG(u,k).toFixed(1)}</b>${pp?` <small>성격 +${perG(u,k).toFixed(2)}</small>`:''}</span><span class="br"><span class="tk"><span class="bfl" style="width:${Math.min(100,r/140*100)}%"></span><span class="mk"></span></span><b>${Math.round(r)}%</b></span><span class="cg">${LIMG(gr,30)}<small class="${ar==='▲'?'up':'dn'}">${ar}</small></span></div>`}).join('')}
+  ${STN.map((n,k)=>{const v=finalV(u,k),d=v-Math.round(stdV(u,k)),r=v/stdV(u,k)*100,pp=perPct(u,k),gr=rGrX(Math.round(r)),lr=lrOf(u,k),ar=lr>1.005?'▲':lr<.995?'▼':'';return `<div class="str" style="--c:${STC[k]}"><b class="nm">${n}</b><span class="vv"><b>${v.toLocaleString()}</b> <small class="${d>=0?'up':'dn'}">(${d>=0?'+':''}${d})</small></span><span class="gw"><b>+${stdG(u,k).toFixed(1)}</b>${pp?` <small>성격 +${perG(u,k).toFixed(2)}</small>`:''}</span><span class="br"><span class="tk"><span class="bfl" style="width:${Math.min(100,r/140*100)}%"></span><span class="mk"></span></span><b>${Math.round(r)}%</b></span><span class="cg">${LIMG(gr,30)}<small class="${ar==='▲'?'up':'dn'}">${ar}</small></span></div>`}).join('')}
   <div class="str sum"><b class="nm">종합</b><span class="vv" style="font-size:14px;grid-column:2/4;text-align:center">체력 ${Math.round(g.hp)}% · 나머지 평균 ${Math.round(g.av)}%</span><span class="br"><span class="tk"><span class="bfl" style="width:${Math.min(100,g.all/140*100)}%"></span><span class="mk"></span></span><b>${Math.round(g.all)}%</b></span><span class="cg">${LIMG(rGr(Math.round(g.hp)),30)}<small style="color:var(--ls)">/</small>${LIMG(rGr(Math.round(g.av)),30)}</span></div></div>`}
 function gxPer(u){return u.po===0?PTIER('미개방',34):PIMG(u.per[0],34)}
 function gxRoul(el,u,dur,cb){let k=0;const N=22;const tick=()=>{if(!el||!el.isConnected){cb&&cb();return}if(k>=N){el.innerHTML=gxPer(u);el.classList.remove('stp');void el.offsetWidth;el.classList.add('stp');cb&&cb();return}const q=PERSALL[Math.floor(Math.random()*PERSALL.length)];el.innerHTML=PIMG(q[0],34);k++;setTimeout(tick,dur*(Math.pow(k/N,1.9)-Math.pow((k-1)/N,1.9)))};tick()}
@@ -1666,7 +1714,7 @@ function tutSlide(){const s=TSTORY[TUT.sl],e=tutEl();if(!s){tfStart();return}e.c
  e.innerHTML=`<div class="tsl" style="background:${s.bg}" onclick="TUT.sl++;tutSlide()">${maru}<div class="tdl">${s.h?`<img class="th" src="img/ui/helper_${s.h}.webp" alt="">`:''}<div class="tbx"><div class="tn">${s.h?'혼이':'이야기'}</div><div class="tt"></div><div class="tnx">눌러서 계속 ▶</div></div></div><button class="tskip" onclick="event.stopPropagation();tfStart()">이야기 넘기기</button></div>`;
  e.querySelector('.tt').textContent=s.t}
 function profUpd(){const sp=document.querySelector('#prof b span');if(sp)sp.textContent=' 연구소장 Lv.'+LABLV}
-function newGame(){U.length=0;for(const k in INV)if(typeof INV[k]==='number')INV[k]=0;INV.gold=3000;INV.hg=5;HJ.length=0;BD=[null,null,null,null,null,null,null,null,null];REP=null;LABLV=1;STG.forEach((x,i)=>x[2]=i?-1:0);STS=0;ADV='hub';TUT.done=false;
+function newGame(){INJ=[];U.length=0;for(const k in INV)if(typeof INV[k]==='number')INV[k]=0;INV.gold=3000;INV.hg=5;HJ.length=0;BD=[null,null,null,null,null,null,null,null,null];REP=null;LABLV=1;STG.forEach((x,i)=>x[2]=i?-1:0);STS=0;ADV='hub';TUT.done=false;
   const st=SP.find(x=>x.gr===2)||SP.find(x=>x.gr===1);addHJ(st.id,{wait:0,src:'연구소 보관고'});try{localStorage.removeItem('al_demo')}catch(e){}}
 function stGo(){if(TF.on){tutBattle();return}location.href='battle.html?st='+STG[STS][0]}
 const TF={on:false,i:0,sig:'',bt:false};const vis=q=>[...document.querySelectorAll(q)].find(x=>x.offsetParent&&x.getBoundingClientRect().width>4);const ovOn=()=>$('ov').classList.contains('on');
@@ -1716,9 +1764,9 @@ const _go=go;go=function(s){_go(s);if(TUT.on&&TUT.step>=0&&!TUT.in){const st=TST
 
 /* ===== 저장 · 설정 ===== */
 const SAVEK='al_save_v1';let SAVEOK=true,WIPE=0;
-function saveGame(){if(TUT.on&&TUT.step<0)return;try{localStorage.setItem(SAVEK,JSON.stringify({v:1,t:Date.now(),U,UID,INV,REP,HJ:typeof HJ!=='undefined'?HJ:[],BD:typeof BD!=='undefined'?BD:null,ARP,ARB,nick:TUT.name||'',tut:TUT.done?1:0,lv:LABLV,stg:STG.map(x=>x[2])}));SAVEOK=true}catch(e){SAVEOK=false}}
+function saveGame(){if(TUT.on&&TUT.step<0)return;try{localStorage.setItem(SAVEK,JSON.stringify({v:1,t:Date.now(),U,UID,INV,REP,HJ:typeof HJ!=='undefined'?HJ:[],BD:typeof BD!=='undefined'?BD:null,ARP,ARB,INJ,IJID,nick:TUT.name||'',tut:TUT.done?1:0,lv:LABLV,stg:STG.map(x=>x[2])}));SAVEOK=true}catch(e){SAVEOK=false}}
 function loadGame(){let d=null;try{d=JSON.parse(localStorage.getItem(SAVEK)||'null')}catch(e){SAVEOK=false}if(!d||d.v!==1||!Array.isArray(d.U)||!d.U.length)return false;
- try{const ok=d.U.filter(u=>u&&SPI(u.id));if(!ok.length)return false;U.length=0;ok.forEach(u=>U.push(u));UID=Math.max(d.UID||1,...U.map(u=>u.u+1));Object.assign(INV,d.INV||{});
+ try{const ok=d.U.filter(u=>u&&SPI(u.id));if(!ok.length)return false;U.length=0;ok.forEach(u=>U.push(u));UID=Math.max(d.UID||1,...U.map(u=>u.u+1));Object.assign(INV,d.INV||{});INJ=Array.isArray(d.INJ)?d.INJ:[];IJID=d.IJID||1;
   if(Array.isArray(d.HJ)&&typeof HJ!=='undefined'){HJ.length=0;d.HJ.forEach(h=>HJ.push(h))}
   if(Array.isArray(d.BD)&&typeof BD!=='undefined')BD=d.BD.map(x=>x!=null&&U.some(u=>u.u===x)?x:null);
   if(typeof d.ARP==='number')ARP=d.ARP;if(Array.isArray(d.ARB))ARB=d.ARB;
