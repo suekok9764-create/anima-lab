@@ -990,7 +990,7 @@ function hgCost(h){const t=h.ready-NOW();return t<=0?0:Math.max(1,Math.ceil(t/60
 
 /* ===== 메인 ===== */
 let REP=(U.find(x=>x.id==='ma')||U[3]).u;
-const MINI=new Set(['ma','mm','st']);const MHS={mm:[['hs_mm',-30,-2,72,0,0]],st:[['hs_st',0,5,58,1,0],['hs_st2',3,33,52,1,.8],['hs_st',38,14,56,0,1.5]]};
+const MINI=new Set(['ma','mm','st']);const MHS={mm:[['hs_mm',-30,-2,72,0,0]],st:[['hs_st',-13,-2,78,1,0],['hs_st2',-9,27,72,1,.8],['hs_st',34,10,74,0,1.5]]};
 function miniSet(el,id){if(!el)return;if(!MINI.has(id)){el.style.display='none';return}el.dataset.id=id;el.innerHTML=(MHS[id]||[]).map(h=>`<img class="hs" alt="" src="img/sd2/${h[0]}.webp" style="left:${h[1]}%;top:${h[2]}%;width:${h[3]}%;${h[4]?'transform:scaleX(-1);':''}animation-delay:-${h[5]}s">`).join('')+`<img class="mb" alt="" src="img/sd2/${id}_i.webp">`;el.style.display='block'}
 function miniAct(el){const id=el.dataset.id,m=el.querySelector('.mb');if(!id||!m||el.classList.contains('act'))return;m.src='img/sd2/'+id+'_a.webp';el.classList.add('act');setTimeout(()=>{el.classList.remove('act');m.src='img/sd2/'+id+'_i.webp'},520);if(window.event)event.stopPropagation()}
 function setRep(uid){REP=uid;const u=byU(uid),s=S(u);miniSet($('mMini'),s.id);$('art').style.backgroundImage=`url(${art(u)})`;$('mBl').style.backgroundImage=`url(${art(u)||blur(u)})`;$('pAv').style.backgroundImage=`url(${faceURL(s)})`;
