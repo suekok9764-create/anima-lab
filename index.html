@@ -519,7 +519,7 @@ button.hx:hover{transform:scale(1.06);z-index:2}
 <section class="scr on" id="s-main">
   <div class="bgb" id="mBl" style="filter:blur(12px) brightness(.8) saturate(1.05)"></div>
   <div class="grid"></div>
-  <div id="art" onclick="openDet(REP)" style="cursor:pointer"></div><button id="tutGo" onclick="tutStart()">▶ 처음부터 해 보기</button>
+  <div id="art" onclick="openDet(REP)" style="cursor:pointer"></div>
   <div class="top">
     <div id="prof"><div class="av" id="pAv"></div><div><b>썬제로 <span style="color:#cfe0df">연구소장 Lv.27</span></b><div class="xp"><i></i></div></div></div>
     <div class="sp"></div>
@@ -528,7 +528,7 @@ button.hx:hover{transform:scale(1.06);z-index:2}
     <div class="cur"><img class="ic" src="img/ui/cur_hourglass.webp" alt=""><b id="cH"></b></div>
     <div class="cur"><img class="ic" src="img/ui/cur_energy.webp" alt=""><b>86/120</b><span class="pl">+</span></div>
     <button class="rb" onclick="toast('우편함: 새 우편 3통 (시안)')"><i style="width:44px;height:44px"><img src="img/ui/mail.webp" alt="" style="width:32px;height:32px"><span class="bd">3</span></i></button>
-    <button class="rb" onclick="toast('설정 (시안)')"><i style="width:44px;height:44px"><img src="img/ui/settings.webp" alt="" style="width:32px;height:32px"></i></button>
+    <button class="rb" onclick="setOpen()"><i style="width:44px;height:44px"><img src="img/ui/settings.webp" alt="" style="width:32px;height:32px"></i></button>
   </div>
   <div id="lcol">
     <div class="lp qc"><div class="lb or">연구 임무 <span class="bd" style="position:static;margin-left:4px;width:20px;height:20px;line-height:16px;font-size:13px;text-align:center">2</span><u>M-012</u></div><div class="in"><div class="q">일반 아니마 5쌍 일괄 조합하기</div><div class="ruler"><i style="width:40%"></i></div><div class="kv"><span>2 / 5 · 보상 <img class="ic" src="img/ui/cur_diamond.webp" alt=""> 50</span><button class="tbtn" onclick="go('mix')">바로가기</button></div></div></div>
@@ -1645,7 +1645,7 @@ const TSTEP=[
 function tutEl(){let e=$('tut');if(!e){e=document.createElement('div');e.id='tut';$('stage').appendChild(e)}return e}
 function tutStart(){TUT.on=true;TUT.step=-1;const e=tutEl();e.className='tfull';
  e.innerHTML=`<div class="tnick"><img src="img/ui/helper_1.webp" alt=""><div class="th1">아니마 랩에 오신 걸 환영해요</div><div class="sb">연구소장님의 이름을 알려 주세요</div><input id="tnk" maxlength="8" placeholder="이름 (8자까지)" autocomplete="off"><button class="btn y" onclick="tutNick()">확인</button><button class="tskip" onclick="tutEnd(1)">건너뛰기</button></div>`}
-function tutNick(){const v=($('tnk').value||'').trim()||'연구소장';TUT.name=v;try{localStorage.setItem('al_nick',v)}catch(e){}tutProf();TUT.sl=0;tutSlide()}
+function tutNick(){const v=($('tnk').value||'').trim()||'연구소장';TUT.name=v;tutProf();TUT.sl=0;tutSlide()}
 function tutProf(){const b=document.querySelector('#prof b');if(b){const sp=document.createElement('span');sp.style.color='#cfe0df';sp.textContent=' 연구소장 Lv.1';b.textContent=TUT.name;b.appendChild(sp)}}
 function tutSlide(){const s=TSTORY[TUT.sl],e=tutEl();if(!s){tutGuide(0);return}e.className='tfull';
  const maru=s.maru?`<div class="tmr${s.maru===2?' sc':''}">${TMARU.map((x,i)=>`<img src="img/std/c_${x}.webp" style="--i:${i}" alt="">`).join('')}</div>${s.maru===2?'<div class="twave"></div>':''}`:'';
@@ -1656,10 +1656,31 @@ function tutBubble(html,h,sel,next){const e=tutEl();e.className='tgd';const st=$
  if(sel){const t=[...document.querySelectorAll('#s-main '+sel)].find(x=>x.offsetParent);if(t){const r=t.getBoundingClientRect();const x=(r.left-st.left)/k,y=(r.top-st.top)/k,w=r.width/k,hh=r.height/k;ring=`<div class="tring" style="left:${x-8}px;top:${y-8}px;width:${w+16}px;height:${hh+16}px"></div><div class="tfin" style="left:${x+w/2-22}px;top:${y+hh-6}px">👆</div>`}}
  e.innerHTML=`${ring}<div class="tgbx${next?' nx':''}" ${next?'onclick="tutNext()"':''}><img class="th" src="img/ui/helper_${h||1}.webp" alt=""><div class="tbx"><div class="tn">혼이 <span>${TUT.step+1} / ${TSTEP.length}</span></div><div class="tt">${html}</div>${next?'<div class="tnx">저를 누르면 다음으로 ▶</div>':''}</div></div><button class="tskip g" onclick="tutEnd(1)">안내 끄기</button>`}
 function tutNext(){tutGuide(TUT.step+1)}
-function tutEnd(skip){TUT.on=false;window.TUTG=null;const e=tutEl();if(skip){e.className='';e.innerHTML='';return}if(CUR!=='main')go('main');e.className='tfull';
+function tutEnd(skip){TUT.on=false;TUT.done=true;saveGame();window.TUTG=null;const e=tutEl();if(skip){e.className='';e.innerHTML='';return}if(CUR!=='main')go('main');e.className='tfull';
  e.innerHTML=`<div class="tnick"><img src="img/ui/helper_3.webp" alt=""><div class="th1">안내 끝! 정식 연구소장 등록</div><div class="sb">이제부터는 왼쪽 위 <b>연구 임무</b>가 길을 알려 줘요.<br>흩어진 형제는 다섯. 탐사에서 흔적을 찾아봐요!</div><button class="btn y" onclick="tutEnd(1)">연구 시작</button></div>`}
 const _go=go;go=function(s){_go(s);if(TUT.on&&TUT.step>=0&&!TUT.in){const st=TSTEP[TUT.step];if(st&&s===st.to){TUT.in=true;tutBubble(st.in,1,null,true)}}};
+
+/* ===== 저장 · 설정 ===== */
+const SAVEK='al_save_v1';let SAVEOK=true,WIPE=0;
+function saveGame(){if(TUT.on&&TUT.step<0)return;try{localStorage.setItem(SAVEK,JSON.stringify({v:1,t:Date.now(),U,UID,INV,REP,HJ:typeof HJ!=='undefined'?HJ:[],BD:typeof BD!=='undefined'?BD:null,ARP,ARB,nick:TUT.name||'',tut:TUT.done?1:0}));SAVEOK=true}catch(e){SAVEOK=false}}
+function loadGame(){let d=null;try{d=JSON.parse(localStorage.getItem(SAVEK)||'null')}catch(e){SAVEOK=false}if(!d||d.v!==1||!Array.isArray(d.U)||!d.U.length)return false;
+ try{const ok=d.U.filter(u=>u&&SPI(u.id));if(!ok.length)return false;U.length=0;ok.forEach(u=>U.push(u));UID=Math.max(d.UID||1,...U.map(u=>u.u+1));Object.assign(INV,d.INV||{});
+  if(Array.isArray(d.HJ)&&typeof HJ!=='undefined'){HJ.length=0;d.HJ.forEach(h=>HJ.push(h))}
+  if(Array.isArray(d.BD)&&typeof BD!=='undefined')BD=d.BD.map(x=>x!=null&&U.some(u=>u.u===x)?x:null);
+  if(typeof d.ARP==='number')ARP=d.ARP;if(Array.isArray(d.ARB))ARB=d.ARB;
+  REP=U.some(u=>u.u===d.REP)?d.REP:U[0].u;TUT.name=d.nick||'';TUT.done=!!d.tut;return true}catch(e){return false}}
+function setOpen(){WIPE=0;let when='아직 저장된 기록이 없어요';try{const d=JSON.parse(localStorage.getItem(SAVEK)||'null');if(d&&d.t){const m=Math.max(0,Math.round((Date.now()-d.t)/60000));when=m<1?'방금 저장됨':m+'분 전에 저장됨'}}catch(e){}
+ $('ov').innerHTML=`<div class="pn modal pop" style="width:560px"><div class="hd pu">설정</div><div style="padding:18px 26px 22px;display:flex;flex-direction:column;gap:14px;text-align:left">
+ <div style="font-size:18px">연구소장 <b style="font-weight:400;color:#c2571a">${TUT.name||'썬제로'}</b></div>
+ <div style="font-size:15px;color:var(--sub);line-height:1.5">${SAVEOK?'기록은 이 기기의 이 브라우저에 자동으로 저장돼요 · '+when:'이 브라우저에서는 저장이 막혀 있어요. 창을 닫으면 기록이 사라져요.'}<br>다른 기기와는 이어지지 않아요.</div>
+ <button class="btn y" style="height:52px;font-size:19px" onclick="closeOv();tutStart()">튜토리얼 다시 보기</button>
+ <button class="btn" id="wipeB" style="height:46px;font-size:16px" onclick="setWipe()">기록 지우고 처음 상태로</button>
+ <button class="btn" style="height:46px;font-size:16px" onclick="closeOv()">닫기</button></div></div>`;$('ov').classList.add('on')}
+function setWipe(){if(!WIPE){WIPE=1;$('wipeB').textContent='정말 지울까요? 한 번 더 누르면 지워져요';return}try{localStorage.removeItem(SAVEK);localStorage.removeItem('al_nick')}catch(e){}location.reload()}
+function nickShow(){if(!TUT.name)return;const b=document.querySelector('#prof b');if(b){const sp=b.querySelector('span');b.textContent=TUT.name+' ';if(sp)b.appendChild(sp)}}
+setInterval(saveGame,4000);addEventListener('pagehide',saveGame);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()});
 /* ===== 시작 ===== */
+loadGame();nickShow();
 loadAtl().then(()=>Promise.all(SP.filter(s=>s.img).map(s=>loadImg(s.img)))).then(()=>R.main());
 R.main();
 </script>
