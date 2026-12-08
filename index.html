@@ -585,7 +585,7 @@ button.hx:hover{transform:scale(1.06);z-index:2}
 <!-- 혼정 -->
 <section class="scr" id="s-hatch">
   <div class="bgb" style="background-image:url(img/bl_field.webp)"></div>
-  <div class="top"><button class="back" onclick="go('main')">◀</button><span class="ttl">혼정 공명실</span><div class="sp"></div><div class="cur"><img class="ic" src="img/ui/cur_hourglass.webp" alt=""> 모래시계<b id="hH"></b></div></div>
+  <div class="top"><button class="back" onclick="go('main')">◀</button><span class="ttl">혼정 공명실</span><div class="sp"></div><div class="cur"><img class="ic" src="img/ui/cur_hourglass.webp" alt=""> 공명 앰플<b id="hH"></b></div></div>
   <div class="pn" style="position:absolute;left:18px;top:76px;width:800px;height:630px">
     <div class="hd gr">공명대 <small>올려 두면 공명이 시작돼요 · 다 차면 깨어나요</small></div>
     <div id="pods" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px 12px"></div>
@@ -1092,14 +1092,14 @@ function podUp(k){const h=hjK(k);if(!h)return;if(!podPut(h)){toast('공명대가
 function podFill(i){const h=hjK(HSEL)||HJ.find(x=>x.pod==null);if(!h){toast('보관함에 혼정이 없어요');return}h.pod=i;h.ready=NOW()+wakeTime(h.gr);R.hatch()}
 function podFillAll(){let n=0;HJ.filter(h=>h.pod==null).reverse().forEach(h=>{if(podPut(h))n++});toast(n?n+'개를 올렸어요':'올릴 자리나 혼정이 없어요');R.hatch()}
 function podOut(k){const h=hjK(k);if(!h)return;h.pod=null;toast('보관함으로 내렸어요 · 다시 올리면 처음부터 기다려요');R.hatch()}
-function podHG(k){const h=hjK(k),c=hgCost(h);if(INV.hg<c){toast('모래시계가 모자라요');return}INV.hg-=c;h.ready=NOW();hatchList([h],false)}
+function podHG(k){const h=hjK(k),c=hgCost(h);if(INV.hg<c){toast('공명 앰플가 모자라요');return}INV.hg-=c;h.ready=NOW();hatchList([h],false)}
 function useHG(i){}
 function giftHJ(){const h=hjK(HSEL);if(!h||h.gr>=6||!GIFT)return;GIFT--;HJ.splice(HJ.indexOf(h),1);toast(GRN[h.gr]+' 혼정을 쩡런에게 보냈어요 (시안)');R.hatch()}
-function hatchAll(useHg){let l=HJ.filter(h=>h.pod!=null&&h.ready<=NOW());if(useHg){l=HJ.filter(h=>h.pod!=null);const c=l.reduce((s,h)=>s+hgCost(h),0);if(INV.hg<c){toast('모래시계가 모자라요 ('+c+'개 필요)');return}}
+function hatchAll(useHg){let l=HJ.filter(h=>h.pod!=null&&h.ready<=NOW());if(useHg){l=HJ.filter(h=>h.pod!=null);const c=l.reduce((s,h)=>s+hgCost(h),0);if(INV.hg<c){toast('공명 앰플가 모자라요 ('+c+'개 필요)');return}}
   if(!l.length){toast('깨울 수 있는 혼정이 없어요');return}hatchList(l.slice(0,6),useHg)}
 function rollTal(g,floor){const p=TALP[g];let x=Math.random()*100,t=0;for(;t<6;t++){x-=p[t];if(x<0)break}return Math.max(t,floor)}
 function birth(h){const tal=rollTal(h.gr,h.floor);const per=rollPer();return mk(h.id,{tal,per})}
-function hatchList(list,useHg){if(useHg){const c=list.reduce((s,h)=>s+hgCost(h),0);if(INV.hg<c){toast('모래시계가 모자라요');return}INV.hg-=c}
+function hatchList(list,useHg){if(useHg){const c=list.reduce((s,h)=>s+hgCost(h),0);if(INV.hg<c){toast('공명 앰플가 모자라요');return}INV.hg-=c}
   const top=Math.max(...list.map(h=>h.gr)),hi=top>=4,T=hi?2600:1700;const born=list.map(h=>{HJ.splice(HJ.indexOf(h),1);return birth(h)});const ov=$('ov');
   ov.innerHTML=`<div class="wk${hi?' hi':''}" style="--gc:${GRB[top]};--t:${T}ms"><div class="wkr"></div><div class="wkr b"></div><div class="wkc">${list.map(h=>`<div class="wkh">${hjHTML(h,list.length>3?110:list.length>1?150:230)}</div>`).join('')}</div><i class="wkb"></i><i class="wkb d"></i><div class="wkt">${hi?'강한 공명이 느껴져요…':'혼정이 공명해요…'}</div></div>`;ov.classList.add('on');
   if(hi)setTimeout(flash,T*.55);setTimeout(()=>{flash();const w=ov.querySelector('.wk');if(w)w.classList.add('bm');setTimeout(()=>gxFrom(born),420)},T)}
@@ -1340,7 +1340,7 @@ function bagItems(){return{'강화 재료':[['@material_ore','광석',INV.ore,1,
  '별 재료':[['@item_soul_shard','영혼 결정',INV.soul,3,'일반~전설 별 올리기 · 한 아니마에 2번까지'],['@awakening_essence_greater','신화 별 재료',INV.mythS,4,'신화 별 올리기 · 결투장 상점 (주 2개)'],['@awakening_essence_primordial','태초 별 재료',INV.primS,5,'태초 별 올리기 · 결투장 상점 (주 1개)'],['@item_regrow','재성장 재료',INV.regrow,4,'각성한 아니마의 재성장 · 혼정 연구실'],['@item_awaken','각성 정수',INV.awk,5,'외형 각성에 써요 · 레이드·태초의 탑']],
  '보주':[['@orb_fire','불씨 보주',3,4,'물리공격 +6% · 불 속성이면 1.5배'],['@orb_water','물결 보주',2,3,'물리방어 +6%'],['@orb_plant','이끼 보주',5,3,'체력 +6%'],['@orb_wind','바람 보주',1,4,'속도 +4'],['@orb_rock','달돌 보주',2,3,'마법방어 +6%'],['@orb_elec','번개 보주',4,5,'마법공격 +8%'],['@orb_light','샛별 보주',1,5,'치명 확률 +6%'],['@orb_dark','그림자 보주',1,5,'치명 피해 +12%']],
  '각인':[['@engraving_lifesteal','흡혈의 각인',2,4,'기본 공격 피해의 8%만큼 회복'],['@engraving_haste','신속의 각인',3,4,'가끔 궁극기 게이지 +20'],['@engraving_heavy_strike','강타의 각인',1,5,'가끔 적을 1초 기절'],['@engraving_guardian','수호의 각인',2,4,'체력 50% 아래면 보호막']],
- '소모품':[['@cur_hourglass','모래시계',INV.hg,3,'혼정 바로 깨우기 · 재료 던전 입장 · 연구동 생산 가속'],['@item_exp','경험치 고기',INV.exp,2,'레벨업'],['@item_energy_potion','행동력 물약',INV.ap,3,'행동력 +60']]}}
+ '소모품':[['@cur_hourglass','공명 앰플',INV.hg,3,'혼정 바로 깨우기 · 재료 던전 입장 · 연구동 생산 가속'],['@item_exp','경험치 고기',INV.exp,2,'레벨업'],['@item_energy_potion','행동력 물약',INV.ap,3,'행동력 +60']]}}
 let BGF='강화 재료',BGS=0;
 R.bag=()=>{const IT=bagItems();$('bgF').innerHTML=Object.keys(IT).map(k=>`<button class="tab${BGF===k?' on':''}" data-k="${k}">${k}</button>`).join('');
   $('bgF').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{BGF=b.dataset.k;BGS=0;R.bag()});
@@ -1351,7 +1351,7 @@ R.bag=()=>{const IT=bagItems();$('bgF').innerHTML=Object.keys(IT).map(k=>`<butto
 /* ===== 연구동 ===== */
 const ROOMS=[{n:'채굴실',e:'<img class="ic" src="img/ui/room_mine.webp" alt="">',c:'#c08f55',els:['바위','전기'],out:'@material_ore',on:'광석',key:'ore',rate:12,lv:3,st:120,w:[7,12],ev:'⚡'},
  {n:'배양실',e:'<img class="ic" src="img/ui/room_culture.webp" alt="">',c:'#6ccf4a',els:['풀','물'],out:'@material_cultivation_catalyst',on:'배양 촉매',key:'cat',rate:6,lv:2,st:30,w:[6,17]},
- {n:'공방',e:'<img class="ic" src="img/ui/room_workshop.webp" alt="">',c:'#ff7a4a',els:['불','바람'],out:'@material_brass_component',on:'황동 부품 · 가끔 모래시계',key:'brass',rate:5,lv:2,st:58,w:[15,13]},
+ {n:'공방',e:'<img class="ic" src="img/ui/room_workshop.webp" alt="">',c:'#ff7a4a',els:['불','바람'],out:'@material_brass_component',on:'황동 부품 · 가끔 공명 앰플',key:'brass',rate:5,lv:2,st:58,w:[15,13]},
  {n:'정제실',e:'<img class="ic" src="img/ui/room_refinery.webp" alt="">',c:'#a35bff',els:['빛','어둠'],out:'@material_crystal_powder',on:'결정 가루 · 가끔 강화석',key:'dust',rate:8,lv:1,st:20,w:[8,null],ev:'🐾'},
  {n:'혼정 연구실',e:'<img class="ic" src="img/ui/room_soullab.webp" alt="">',c:'#3fb3c9',els:[],out:'@item_regrow',on:'재성장 재료',key:'regrow',lock:'연구소장 Lv.30'},
  {n:'연구소장실',e:'<img class="ic" src="img/ui/room_director.webp" alt="">',c:'#f2b631',els:[],out:'@room_director',on:'연구동 전체 관리',lock:'연구소장 Lv.35'}];
@@ -1398,9 +1398,9 @@ function recommend(){if(FIX){toast('배치 고정을 끄면 추천 배치를 쓸
   ROOMS.forEach((r,i)=>{if(r.lock)return;const l=U.filter(u=>!taken.has(u.u)&&!inTeam(u)).sort((a,b)=>score(r,b)-score(r,a)).slice(0,slots(r));l.forEach(u=>taken.add(u.u));const w=l.map(u=>u.u);while(w.length<slots(r))w.push(null);plan.push([i,w])});
   $('ov').innerHTML=`<div class="pn modal pop" style="width:820px"><div class="hd"><img class="ic" src="img/ui/btn_recommend.webp" alt=""> 추천 배치 · 바뀌기 전과 후</div><div style="padding:14px 18px;display:flex;flex-direction:column;gap:8px">${plan.map(([i,w])=>{const r=ROOMS[i];return `<div class="row" style="padding:6px 10px;border-radius:12px;background:var(--pn2);border:2px solid var(--ink)"><span style="width:120px;font-size:19px;text-align:left">${r.e} ${r.n}</span><span style="width:110px;font-size:18px">+${calc(r).sp}% → <b style="color:var(--green)">+${calc(r,w).sp}%</b></span><div class="row" style="flex:1;gap:6px">${w.map(x=>x?faceCard(byU(x),{w:52,lv:false}):'').join('')}</div></div>`}).join('')}<div style="font-size:14px;color:var(--sub)">편성 중인 아니마는 빼고, 같은 속성과 전사를 먼저 넣어요 · 배치 고정을 켜면 바뀌지 않아요</div></div><div class="row" style="justify-content:center"><button class="btn b" onclick='applyRec(${JSON.stringify(plan)})'>이대로 배치</button></div></div>`;$('ov').classList.add('on')}
 function applyRec(p){p.forEach(([i,w])=>ROOMS[i].w=w);closeOv();flash();toast('추천 배치 완료!');R.lab()}
-const EVI={'⚡':'ev_fault','🐾':'ev_wander'};const EVT={'⚡':['기계 오작동','채굴실 기계에서 불꽃이 튀어요. 생산은 그대로 돌아가요.','고치기','모래시계 +1, 골드 +3,000'],'🐾':['떠돌이 아니마','야생 아니마가 정제실에 놀러 왔어요.','말 걸기','결정 가루 +15 · 아주 가끔 그대로 남아요']};
+const EVI={'⚡':'ev_fault','🐾':'ev_wander'};const EVT={'⚡':['기계 오작동','채굴실 기계에서 불꽃이 튀어요. 생산은 그대로 돌아가요.','고치기','공명 앰플 +1, 골드 +3,000'],'🐾':['떠돌이 아니마','야생 아니마가 정제실에 놀러 왔어요.','말 걸기','결정 가루 +15 · 아주 가끔 그대로 남아요']};
 function labEvent(i){const r=ROOMS[i],e=EVT[r.ev];$('ov').innerHTML=`<div class="pn modal pop" style="width:560px"><div class="hd yl"><img src="img/ui/${EVI[r.ev]}.webp" alt="" style="width:30px;height:30px;margin-right:6px">${e[0]} <span class="tagm" style="margin-left:8px">구상 중</span></div><div style="padding:18px 22px;font-size:20px;line-height:1.6">${e[1]}<div style="font-size:16px;color:var(--sub);margin-top:6px">해결하면: ${e[3]}<br>안 건드려도 손해 없이 몇 시간 뒤 사라져요 · 일괄 수확으로도 해결돼요</div></div><div class="row" style="justify-content:center"><button class="btn g" onclick="solveEv(${i})">${e[2]}</button></div></div>`;$('ov').classList.add('on')}
-function solveEv(i){const r=ROOMS[i];if(r.ev==='⚡'){INV.hg++;INV.gold+=3000}else INV.dust+=15;const ev=r.ev;r.ev=null;closeOv();gain(ev==='⚡'?[['@cur_hourglass','모래시계',1],['@cur_gold','골드',3000]]:[['@material_crystal_powder','결정 가루',15]])}
+function solveEv(i){const r=ROOMS[i];if(r.ev==='⚡'){INV.hg++;INV.gold+=3000}else INV.dust+=15;const ev=r.ev;r.ev=null;closeOv();gain(ev==='⚡'?[['@cur_hourglass','공명 앰플',1],['@cur_gold','골드',3000]]:[['@material_crystal_powder','결정 가루',15]])}
 setInterval(()=>{ROOMS.forEach(r=>{if(r.lock)return;const c=calc(r);r.st=Math.min(c.cap,r.st+c.rate/40)});if(CUR==='lab')R.lab();if(CUR==='main')labMini();if(CUR==='hatch')R.hatch()},5000);
 
 /* ===== 탐사 ===== */
@@ -1454,7 +1454,7 @@ R.adv=()=>{cur();const W=$('advW');const d=DG.find(x=>x.k===ADV);$('advT').textC
    <button class="btn r" style="width:100%;height:60px;font-size:24px;margin-top:12px" onclick="location.href='battle.html'">도전하기 (2 / 3)</button></div></div>`}};
 function trialGo(k){if(k==='mat'){$('ov').innerHTML=`<div class="pn modal pop" style="width:820px"><div class="hd">재료 던전 · 어디로 갈까요?</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px">${MATD.map(d=>`<button class="pn fl0" style="padding:12px;text-align:center" onclick="closeOv();trialGo('go:${d[1]}')">${ICO(d[0],80)}<div style="font-size:22px">${d[1]}</div><div style="font-size:15px;color:var(--sub)">${d[2]}</div></button>`).join('')}</div></div>`;$('ov').classList.add('on');return}
  if(k==='awk'){toast('각성 시련은 아니마 상세 → 각성 탭에서 그 아니마를 골라 도전해요');go('list');return}
- if(!INV.hg){toast('모래시계가 없어요');return}INV.hg--;cur();const n=k.startsWith('go:')?k.slice(3):TRD.find(t=>t.k===k).n;toast(n+' 입장! 모래시계 -1 (전투는 시안 전투로 대신해요)');R.adv()}
+ if(!INV.hg){toast('공명 앰플가 없어요');return}INV.hg--;cur();const n=k.startsWith('go:')?k.slice(3):TRD.find(t=>t.k===k).n;toast(n+' 입장! 공명 앰플 -1 (전투는 시안 전투로 대신해요)');R.adv()}
 
 /* ===== 뽑기 ===== */
 let GLEFT=30,FREE=1,GBAN=0;const GRATE=[[1,50],[2,30],[3,15.9],[4,4],[5,0.1]];
@@ -1713,7 +1713,7 @@ R.dex=()=>{const all=dxAll(),no=s=>all.indexOf(s)+1,found=all.filter(s=>dxOwn(s)
 /* ===== 결투장 ===== */
 let ARP=1340,ARB=[0,0,0];const RANKS=['견습','조수','연구원','선임','수석'];
 const ARO=[['달빛 연구소','연구원',['lv','bz','hj','g','mf','mi'],412000],['붉은 플라스크','연구원',['st','lu','as','g','mw','mf'],455000],['수정 골짜기 연구소','선임',['bp','rj','ch','lv','bz','hu'],521000]];
-const ASH=[['@awakening_essence_greater','신화 별 재료',600,2,'mythS'],['@awakening_essence_primordial','태초 별 재료',1200,1,'primS'],['@item_inherit','계승 촉매',300,3,'inh'],['@cur_hourglass','모래시계 ×3',50,5,'hg']];
+const ASH=[['@awakening_essence_greater','신화 별 재료',600,2,'mythS'],['@awakening_essence_primordial','태초 별 재료',1200,1,'primS'],['@item_inherit','계승 촉매',300,3,'inh'],['@cur_hourglass','공명 앰플 ×3',50,5,'hg']];
 R.arena=()=>{$('arP').textContent=ARP.toLocaleString();
   $('arL').innerHTML=`<div class="pn fl0" style="padding:10px 12px"><div class="kv" style="font-size:20px"><span>내 직급 <b class="r4">연구원</b></span><span style="font-size:16px;color:var(--sub)">다음 직급 선임까지 180점</span></div><div class="row" style="margin-top:8px;gap:4px">${RANKS.map((r,i)=>`<div style="flex:1;text-align:center;padding:4px;border-radius:8px;border:2px solid var(--ink);font-size:15px;background:${i<=2?'#e9e2ff':'#fff'}">${r}</div>`).join('')}</div></div>`+
   ARO.map(o=>`<div class="pn fl0 row" style="padding:10px 12px"><div style="flex:1"><div style="font-size:20px">${o[0]} <span class="chip" style="height:24px;font-size:13px">${o[1]}</span></div><div class="row" style="gap:4px;margin-top:6px">${o[2].map(id=>`<div class="fc" style="width:46px;height:46px;background-image:url(${faceURL(SPI(id))})"></div>`).join('')}</div><div style="font-size:14px;color:var(--sub);margin-top:4px">전투력 ${o[3].toLocaleString()}</div></div><button class="btn r" onclick="location.href='battle.html'">⚔️ 도전</button></div>`).join('')+'<div style="font-size:14px;color:var(--sub);text-align:center">상대 팀은 다른 연구소장의 편성을 컴퓨터가 조종해요 · 이기면 연구 점수</div>';
