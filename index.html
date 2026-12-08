@@ -115,7 +115,7 @@ b{font-weight:400}
 .hj .hjg{position:absolute;left:-6%;right:-6%;top:12%;bottom:12%;border-radius:50%}
 .hj .hji{position:absolute;inset:8% 0;isolation:isolate;display:flex;align-items:center;justify-content:center}
 .hj .hji img{max-width:100%;max-height:100%;display:block}
-.hj .hji .hjs{position:absolute;left:50%;top:47%;width:62%;height:44%;max-width:none;max-height:none;object-fit:contain;transform:translate(-50%,-50%);filter:grayscale(1) contrast(1.5) brightness(.55) drop-shadow(0 0 1.5px rgba(255,255,255,.95));opacity:.92;pointer-events:none}
+.hj .hji .hjs{position:absolute;max-width:none;max-height:none;object-fit:contain;filter:grayscale(1) contrast(1.4) brightness(.6) drop-shadow(0 0 1px rgba(255,255,255,.9));opacity:.85;pointer-events:none}
 .hj .hjb{position:absolute;right:2%;bottom:5%;width:30%;aspect-ratio:1;border-radius:50%;background:#1b1429;border:2px solid #fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .hj .hjb img{width:78%!important;height:78%!important;object-fit:contain;margin:0!important}
 .hj .hji i{position:absolute;inset:0;mix-blend-mode:color;opacity:.9;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
@@ -1008,8 +1008,9 @@ const talSpan=t=>`<span class="t${t}">${TAL[t]}</span>`;
 /* ===== 혼정 그림 ===== */
 const GRK={1:{k:'#b9b4c4',gem:'#e6e0ee'},2:{k:'#7cc98e',gem:'#d6f0d9'},3:{k:'#7fb0ea',gem:'#ffffff'},4:{k:'#a88cf0',gem:'#f0e6ff'},5:{k:'#f2b631',gem:'#e5484d'},6:{k:'#f6f1e4',gem:'#e5484d'},7:{k:'#241a35',gem:'#f2b631'}};
 function hjHTML(h,w){const e=EL[h.el];w=w||100;const u=INL['hj_'+h.gr];
-  return `<div class="hj" style="width:${w}px;height:${w*1.4}px"><div class="hjg" style="background:radial-gradient(circle,${e.c}66 0,transparent 68%)"></div><div class="hji"><img src="${u}" alt="">${h.id?`<img class="hjs" src="${bodyURL(SPI(h.id))}" alt="">`:''}</div><span class="hjb" style="border-color:${e.c}">${e.e}</span></div>`}
-const B17=new Set(['st','bz','lv','lu','bp','hj','mm','as','pa','ki','te','ge','di','rj','ch','hu','mi']);const bodyURL=s=>B17.has(s.id)?'img/std/c_'+s.id+'.webp':cutURL(s);
+  return `<div class="hj" style="width:${w}px;height:${w*1.4}px"><div class="hjg" style="background:radial-gradient(circle,${e.c}66 0,transparent 68%)"></div><div class="hji"><img src="${u}" alt="">${h.id?`<img class="hjs" style="${HJBX[h.gr]}" src="${bodyURL(SPI(h.id))}" alt="">`:''}</div><span class="hjb" style="border-color:${e.c}">${e.e}</span></div>`}
+const B17=new Set(['st','bz','lv','lu','bp','hj','mm','as','pa','ki','te','ge','di','rj','ch','hu','mi','g']);const bodyURL=s=>B17.has(s.id)?'img/std/c_'+s.id+'.webp':cutURL(s);
+const HJBX=['','left:38.2%;top:45.5%;width:24.7%;height:25.5%','left:37.7%;top:45.5%;width:25.3%;height:27.5%','left:35.9%;top:35.0%;width:28.8%;height:37.0%','left:35.9%;top:32.0%;width:30.0%;height:39.5%','left:35.3%;top:28.0%;width:30.0%;height:41.5%','left:37.1%;top:28.0%;width:26.5%;height:40.0%','left:35.3%;top:24.0%;width:30.0%;height:46.5%'];
 const NOW=()=>Date.now();
 let HJ=[];
 function addHJ(id,o){const s=SPI(id);o=o||{};const h={k:UID++,id,gr:s.gr,el:s.el,floor:o.floor==null?-1:o.floor,ready:NOW()+(o.wait!=null?o.wait:wakeTime(s.gr)),src:o.src||'믹스'};HJ.unshift(h);if(o.pod!==false)podPut(h,o.wait);return h}
