@@ -6,7 +6,7 @@ const cv=document.getElementById('c'),g=cv.getContext('2d');
 const L=n=>{const i=new Image();i.src='img/boss/'+n+'.webp';return i};
 const P={bg:L('bg'),head:L('head'),torso:L('torso'),armLU:L('armLU'),armLF:L('armLF'),armRU:L('armRU'),armRF:L('armRF'),thinL:L('thinL'),thinR:L('thinR'),wave:L('wave')};
 const G=n=>{const i=new Image();i.src='img/sd2/'+n+'.webp';return i};const FX=G('fx');
-const AL=[{k:'ma',x:175,y:505,h:128,rng:1,fx:0,at:[2.9]},{k:'mm',x:355,y:462,h:158,fx:1,at:[1.7,4.3]},{k:'st',x:430,y:575,h:165,fx:2,at:[.5,3.7]}];AL.forEach(a=>{a.i=G(a.k+'_i');a.a=G(a.k+'_a');a.h_=G(a.k+'_h')});
+const AL=[{k:'ma',x:175,y:505,h:112,rng:1,fx:0,at:[2.9]},{k:'mm',x:355,y:462,h:140,fx:1,at:[1.7,4.3]},{k:'st',x:430,y:575,h:146,fx:2,at:[.5,3.7]}];AL.forEach(a=>{a.i=G(a.k+'_i');a.a=G(a.k+'_a');a.h_=G(a.k+'_h')});
 const TP=[[150,430],[330,470],[200,585],[410,610]];
 const S=.54,BX=985,BY=318;            // 보스 기준점(가슴 혼정)
 const ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2, out=x=>1-Math.pow(1-x,3), lerp=(a,b,k)=>a+(b-a)*k;
