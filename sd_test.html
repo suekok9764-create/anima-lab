@@ -3,10 +3,10 @@
 <canvas id="c" width="1280" height="720"></canvas>
 <script>
 const cv=document.getElementById('c'),g=cv.getContext('2d');
-const L=n=>{const i=new Image();i.src='img/boss/'+n+'.webp';return i};
+const L=n=>{const i=new Image();i.src='img/boss2/'+n+'.webp';return i};
 const P={bg:L('bg'),head:L('head'),torso:L('torso'),armLU:L('armLU'),armLF:L('armLF'),armRU:L('armRU'),armRF:L('armRF'),thinL:L('thinL'),thinR:L('thinR'),wave:L('wave')};
-const G=n=>{const i=new Image();i.src='img/sd2/'+n+'.webp';return i};const FX=G('fx');
-const HSM=[[-34,-.72,118,0,'hs_mm',0]],HSS=[[30,-1.0,178,0,'hs_st',0],[-58,-.62,160,1.7,'hs_st2',1]];
+const G=n=>{const i=new Image();i.src='img/sd2/'+n+'.webp';return i};const FX=G('fx'),FX2=G('fx2');
+const HSM=[[-34,-.72,118,0,'hs_mm',0]],HSS=[[-62,-.98,165,0,'hs_st',1],[-70,-.55,150,1.7,'hs_st2',1],[58,-.8,150,3.1,'hs_st',0]];
 const AL=[{k:'ma',x:95,y:500,h:118,rng:1,fx:0,at:[2.9]},{k:'ma',x:120,y:610,h:118,rng:1,fx:0,at:[4.5]},{k:'mm',x:245,y:455,h:146,fx:1,at:[1.7,4.3],hs:HSM},{k:'st',x:270,y:575,h:150,fx:2,at:[2.3],hs:HSS},{k:'st',x:400,y:500,h:150,fx:2,at:[.5,3.7],hs:HSS},{k:'mm',x:425,y:625,h:146,fx:1,at:[1.1,3.3],hs:HSM}];AL.forEach(a=>{a.i=G(a.k+'_i');a.a=G(a.k+'_a');a.h_=G(a.k+'_h');});const HI={};['hs_mm','hs_st','hs_st2'].forEach(k=>HI[k]=G(k));
 const TP=[[150,430],[330,470],[200,585],[410,610]];
 const S=.46,BX=1010,BY=372;            // 보스 기준점(가슴 혼정)
@@ -14,23 +14,24 @@ const ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2, out=x=>1-Math.pow(1-x,3), lerp=(a
 function part(img,ax,ay,px,py,rot,sx,sy){g.save();g.translate(ax,ay);g.rotate(rot||0);g.scale(sx||1,sy||1);g.drawImage(img,-px,-py);g.restore()}
 function arm(U,F,x,y,sx,sy,ex,ey,a,e){g.save();g.translate(x,y);g.rotate(a);g.save();g.translate(ex-sx,ey-sy);g.rotate(e);g.drawImage(F,-ex,-ey);g.restore();g.drawImage(U,-sx,-sy);g.restore()}
 const HITS=[];const TX=775;
+function skDark(tc){let m=0;for(const h of hitTimes()){const d=tc-h.t;if(d>-.18&&d<.5)m=Math.max(m,d<0?(d+.18)/.18:1-d/.5)}return m}
 function hitTimes(){const r=[];AL.forEach(a=>a.at.forEach(s=>r.push({t:s+(a.rng?.5:.36),a})));return r}
 function bossHit(tc){let m=0;for(const h of hitTimes()){const d=tc-h.t;if(d>=0&&d<.22)m=Math.max(m,1-d/.22)}return m}
-function fxDraw(row,q,x,y,w,h,flip){if(q<0||q>=1)return;const f=Math.min(3,Math.floor(q*4)),cw=FX.width/4,ch=FX.height/3;g.save();g.translate(x,y);if(flip)g.scale(-1,1);g.globalAlpha=f==3?1-(q*4-3)*.7:1;g.drawImage(FX,f*cw,row*ch,cw,ch,-w/2,-h/2,w,h);g.restore()}
+function fxDraw(row,q,x,y,w,h,big){if(q<0||q>=1)return;const I=big?FX2:FX,f=Math.min(3,Math.floor(q*4)),cw=I.width/4,ch=I.height/3,k=q*4-f;g.save();g.translate(x,y);const z=big?1+.06*k:1;g.scale(z,z);g.globalAlpha=f==3?1-k*.85:(f==0?.5+.5*k:1);g.drawImage(I,f*cw,row*ch,cw,ch,-w/2,-h/2,w,h);if(big&&f==2){g.globalCompositeOperation='lighter';g.globalAlpha=.35*(1-k);g.drawImage(I,f*cw,row*ch,cw,ch,-w/2,-h/2,w,h)}g.restore()}
 function team(t,tc,p,fy){
   const hurt=p.imp>=0&&p.imp<.55;
   const list=AL.map(a=>{let dx=0,dy=Math.sin(t*3+a.x)*1.5,im=a.i,sq=1+Math.sin(t*3.2+a.x)*.02,rot=0,fx=null;
     for(const s of a.at){const u=tc-s;if(u<0||u>1)continue;
       if(a.rng){if(u<.2){dx=-10*ez(u/.2);rot=-.08*ez(u/.2)}else if(u<.75){im=a.a;const k=Math.min(1,(u-.2)/.08);dx=-10+16*k-6*Math.min(1,(u-.28)/.3);rot=.04}
-        const q=(u-.26)/.5;if(q>=0&&q<1)fx={row:a.fx,q,x:a.x+170+out(q)*330,y:a.y-a.h*.62,w:430,h:250}}
+        const q=(u-.26)/.62;if(q>=0&&q<1)fx={row:a.fx,q,x:a.x+60+470,y:a.y-a.h*.6,w:940,h:470,big:1}}
       else{const gx=TX-a.x-70;if(u<.16){dx=-16*ez(u/.16);sq=.93;rot=-.1}else if(u<.3){dx=lerp(-16,gx,Math.pow((u-.16)/.14,2));rot=.12}else if(u<.62){im=a.a;dx=gx+12*out(Math.min(1,(u-.3)/.06));rot=.05;sq=1.04}else if(u<.92){dx=lerp(gx,0,ez((u-.62)/.3));rot=-.05}
-        const q=(u-.33)/.42;if(q>=0&&q<1)fx={row:a.fx,q,x:TX+95,y:a.fx==2?fy-70:a.y-a.h*.62,w:a.fx==2?300:270,h:a.fx==2?300:270}}
+        const q=(u-.31)/.62;if(q>=0&&q<1)fx={row:a.fx,q,x:TX+150,y:fy-170,w:780,h:540,big:1}}
       const hd=u-(a.rng?.5:.36);if(hd>=0&&hd<.7)HITS.push({v:a.dmg||(a.dmg=1800+Math.floor(a.x*7)),d:hd,x:TX+120+(a.x%50),y:BY-40+(a.y%60),c:['#bfe6ff','#ffe27a','#ff8a5a'][a.fx]})}
     if(hurt){im=a.h_;const k=Math.sin(Math.min(1,p.imp/.4)*Math.PI);dx=-26*k;dy=-18*k;rot=-.12*k}
     return{a,dx,dy,im,sq,rot,fx}});
   list.sort((u,v)=>u.a.y-v.a.y);
   for(const o of list){const a=o.a,im=o.im;if(!im.width)continue;const h=a.h,w=im.width*h/im.height;ell(a.x+o.dx,a.y,w*.34,w*.09,'rgba(6,3,16,.75)');if(a.hs){const ak=im===a.a?1:0;for(const q of a.hs){const hi=HI[q[4]];if(!hi.width)continue;const fl=Math.sin(t*2.2+q[3]+a.x),sw=q[2]*(1+.04*fl+ak*.18),sh=sw*hi.height/hi.width,d=q[5]?-1:1,hx=a.x+o.dx+q[0]+ak*26*d,hy=a.y+o.dy+a.h*q[1]+fl*4;g.save();g.translate(hx,hy);g.scale(d,1);g.globalAlpha=Math.min(1,(hurt?.35:.7)+.1*fl+ak*.25);g.drawImage(hi,-sw*.62,-sh/2,sw,sh);g.restore()}}g.save();g.translate(a.x+o.dx,a.y+o.dy);g.rotate(o.rot);g.scale(1/Math.sqrt(o.sq),o.sq);g.drawImage(im,-w/2,-h,w,h);if(hurt&&p.imp<.12){g.globalCompositeOperation='lighter';g.globalAlpha=.6;g.drawImage(im,-w/2,-h,w,h)}g.restore()}
-  for(const o of list)if(o.fx)fxDraw(o.fx.row,o.fx.q,o.fx.x,o.fx.y,o.fx.w,o.fx.h);
+  for(const o of list)if(o.fx)fxDraw(o.fx.row,o.fx.q,o.fx.x,o.fx.y,o.fx.w,o.fx.h,o.fx.big);
   g.font='900 28px sans-serif';g.textAlign='center';for(const h of HITS){const k=h.d/.7;g.globalAlpha=1-k*k;g.lineWidth=6;g.strokeStyle='#1a0b24';const y=h.y-out(k)*46,sc=1+Math.max(0,.12-h.d)*4;g.save();g.translate(h.x,y);g.scale(sc,sc);g.strokeText(h.v,0,0);g.fillStyle=h.c;g.fillText(h.v,0,0);g.restore()}g.globalAlpha=1}
 function ell(x,y,w,h,c){g.save();g.translate(x,y);g.scale(1,h/w);const q=g.createRadialGradient(0,0,0,0,0,w);q.addColorStop(0,c);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.beginPath();g.arc(0,0,w,0,7);g.fill();g.restore()}
 const CYC=7.8,SL0=5.2;                 // 2.6초 숨쉬기 → 2.6초 내리찍기
@@ -48,13 +49,14 @@ function pose(t){
   return p}
 function draw(t){
   const p=pose(t);g.setTransform(1,0,0,1,0,0);
-  const sx=p.sh?Math.sin(t*90)*14*p.sh:0,sy=p.sh?Math.cos(t*77)*10*p.sh:0;
+  const bk=bossHit(t%CYC);const sx=(p.sh?Math.sin(t*90)*14*p.sh:0)+Math.sin(t*110)*9*bk,sy=(p.sh?Math.cos(t*77)*10*p.sh:0)+Math.cos(t*95)*6*bk;
   g.translate(sx,sy);g.drawImage(P.bg,-20,-12,1320,744);
   ell(BX,430,300,270,'rgba(8,3,20,.55)');
   const tc=t%CYC;HITS.length=0;
+  {const d=skDark(tc);if(d>0){g.fillStyle='rgba(6,2,14,'+(.42*d)+')';g.fillRect(-40,-40,1360,800)}}
   // 보스 발밑 웅덩이
   const fy=BY+282;ell(BX,fy,280,50,'rgba(150,40,210,.5)');ell(BX,fy,235,36,'rgba(6,2,14,.95)');
-  const bh=bossHit(tc);g.save();g.translate(BX+p.ax+bh*10,BY+345);g.scale(S*p.bs,S*p.bs);g.translate(0,-345/S);
+  const bh=bossHit(tc);g.save();g.translate(BX+p.ax+bh*26,BY+345);g.scale(S*p.bs,S*p.bs);g.translate(0,-345/S);
   part(P.wave,0,150+p.ty*.4,397,20,Math.sin(t*1.1)*.015,p.ws,1/p.ws);
   part(P.thinL,-125,95+p.ty,292,36,p.tL);part(P.thinR,125,95+p.ty,64,36,p.tR);
   arm(P.armLU,P.armLF,-235,-120+p.ty,228,95,185,266,p.aL,p.eL);arm(P.armRU,P.armRF,235,-120+p.ty,126,95,135,256,-p.aL,-p.eL);
