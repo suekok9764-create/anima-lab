@@ -477,6 +477,39 @@ button.hx:hover{transform:scale(1.06);z-index:2}
 @keyframes fxblt{0%{opacity:0;transform:rotate(0)}40%{opacity:.9;transform:rotate(40deg)}100%{opacity:0;transform:rotate(80deg)}}
 #gvBst{position:absolute;left:-190px;top:-240px;width:1200px;height:1200px;animation:gvspin 40s linear infinite;opacity:.55}
 #gvSpk{position:absolute;left:60px;top:20px;width:700px;height:700px;background:#fff;opacity:.9;animation:lpul 1.6s infinite}
+
+#tutGo{position:absolute;left:286px;top:16px;z-index:60;height:38px;padding:0 14px;border-radius:19px;border:2px solid var(--ink);background:#fff;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+#tut{position:absolute;inset:0;z-index:900;pointer-events:none;font-family:inherit}
+#tut.tfull{pointer-events:auto;background:rgba(10,6,18,.86);display:flex;align-items:center;justify-content:center}
+#tut .tnick{width:520px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:22px 28px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative}
+#tut .tnick img{width:150px;height:150px;margin-top:-96px}
+#tut .tnick .th1{font-size:26px;color:var(--ink)}#tut .tnick .sb{font-size:17px;color:var(--ls,#5a6672);line-height:1.5}
+#tut .tnick input{width:300px;height:52px;border:3px solid var(--ink);border-radius:12px;font:inherit;font-size:22px;text-align:center}
+#tut .tnick .btn{min-width:200px;height:52px;font-size:20px}
+#tut .tskip{position:absolute;right:14px;top:12px;height:34px;padding:0 12px;border-radius:17px;border:2px solid #fff;background:rgba(0,0,0,.45);color:#fff;font:inherit;font-size:14px;cursor:pointer;pointer-events:auto}
+#tut .tnick .tskip{border-color:var(--ink);background:#fff;color:var(--ink);top:-46px;right:0}
+#tut .tsl{position:absolute;inset:0;cursor:pointer;overflow:hidden}
+#tut .tdl{position:absolute;left:60px;right:60px;bottom:34px;display:flex;align-items:flex-end;gap:6px}
+#tut .th{width:170px;height:170px;flex:none;animation:tfl 2.4s ease-in-out infinite}
+#tut .tbx{flex:1;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px 20px 14px;min-height:96px;position:relative;text-align:left}
+#tut .tn{font-size:16px;color:#fff;background:var(--ink);display:inline-block;border-radius:8px;padding:2px 10px;margin-bottom:6px}#tut .tn span{opacity:.75;font-size:13px}
+#tut .tt{font-size:21px;line-height:1.45;color:var(--ink)}#tut .tt b{color:#c2571a;font-weight:400}
+#tut .tnx{position:absolute;right:16px;bottom:8px;font-size:13px;color:#7a8794}
+#tut .tmr{position:absolute;left:0;right:0;top:230px;display:flex;justify-content:center;gap:0}
+#tut .tmr img{width:196px;height:196px;margin:0 -8px;animation:tin .5s both;animation-delay:calc(var(--i)*.08s)}
+#tut .tmr.sc img{animation:tsc 1.5s .5s both cubic-bezier(.3,0,.7,1)}
+#tut .tmr.sc img:nth-child(1){--x:-520px;--y:-320px}#tut .tmr.sc img:nth-child(2){--x:-260px;--y:-420px}#tut .tmr.sc img:nth-child(3){--x:-90px;--y:-460px}#tut .tmr.sc img:nth-child(4){--x:90px;--y:-460px}#tut .tmr.sc img:nth-child(5){--x:260px;--y:-420px}#tut .tmr.sc img:nth-child(6){--x:520px;--y:-320px}
+#tut .twave{position:absolute;left:50%;top:330px;width:40px;height:40px;margin:-20px;border-radius:50%;background:radial-gradient(circle,#fff 0,#b56cff 40%,rgba(60,0,90,0) 70%);animation:twv 1.4s .3s both}
+#tut.tgd .tgbx{position:absolute;left:24px;bottom:18px;width:640px;display:flex;align-items:flex-end;gap:2px;pointer-events:none}
+#tut.tgd .tgbx.nx{pointer-events:auto;cursor:pointer;width:500px;left:12px;bottom:10px}#tut.tgd .tgbx.nx .th{width:96px;height:96px}#tut.tgd .tgbx.nx .tt{font-size:16px}
+#tut.tgd .th{width:128px;height:128px}#tut.tgd .tt{font-size:18px}#tut.tgd .tbx{min-height:76px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+#tut .tring{pointer-events:none;position:absolute;border:5px solid #ffd84a;border-radius:16px;box-shadow:0 0 0 2000px rgba(10,6,18,.55),0 0 18px #ffd84a;animation:trg 1s ease-in-out infinite}
+#tut .tfin{position:absolute;font-size:40px;animation:tfg .8s ease-in-out infinite}
+#tut .tskip.g{top:auto;bottom:18px;right:18px}
+@keyframes tfl{50%{transform:translateY(-8px)}}@keyframes tin{from{opacity:0;transform:translateY(30px)}}
+@keyframes tsc{to{transform:translate(var(--x),var(--y)) scale(.3) rotate(40deg);opacity:0}}
+@keyframes twv{from{transform:scale(0);opacity:1}to{transform:scale(60);opacity:0}}
+@keyframes trg{50%{transform:scale(1.05)}}@keyframes tfg{50%{transform:translateY(8px)}}
 </style>
 </head>
 <body>
@@ -486,7 +519,7 @@ button.hx:hover{transform:scale(1.06);z-index:2}
 <section class="scr on" id="s-main">
   <div class="bgb" id="mBl" style="filter:blur(12px) brightness(.8) saturate(1.05)"></div>
   <div class="grid"></div>
-  <div id="art" onclick="openDet(REP)" style="cursor:pointer"></div>
+  <div id="art" onclick="openDet(REP)" style="cursor:pointer"></div><button id="tutGo" onclick="tutStart()">▶ 처음부터 해 보기</button>
   <div class="top">
     <div id="prof"><div class="av" id="pAv"></div><div><b>썬제로 <span style="color:#cfe0df">연구소장 Lv.27</span></b><div class="xp"><i></i></div></div></div>
     <div class="sp"></div>
@@ -1425,6 +1458,7 @@ let GX=null;
 function pull(n){if(INV.dia<150*n){toast('다이아가 모자라요');return}INV.dia-=150*n;cur();
   let gs=Array.from({length:n},gRoll);if(n===10&&!gs.some(g=>g>=3))gs[9]=3;
   const res=gs.map(g=>{const s=gSpec(g);const nw=!U.some(u=>u.id===s.id);const per=rollPer();const u=mk(s.id,{tal:gTal(g),per});u.po=0;gFit(u);return {u,s,nw}});
+  if(window.TUTG&&n===10){const s=SP.find(x=>x.id===TUTG),u=mk(s.id,{tal:gTal(4),per:rollPer()});u.po=0;gFit(u);res[9]={u,s,nw:true};gs[9]=4;window.TUTG=null}
   const top=Math.max(...gs);GX={res,n,top,done:0};
   $('ov').innerHTML=`<div class="lab grl1" id="gxSt" style="position:relative;width:1280px;height:720px;overflow:hidden"><div id="gxBg" style="filter:brightness(.5)"></div>
    <div class="fx" id="fxPil" style="left:500px;top:110px;width:280px;height:420px;-webkit-mask-image:url(img/fx_pillar.webp);mask-image:url(img/fx_pillar.webp);opacity:0"></div>
@@ -1593,6 +1627,38 @@ R.arena=()=>{$('arP').textContent=ARP.toLocaleString();
   $('arS').innerHTML=ASH.map((x,i)=>`<div class="row" style="padding:8px 12px;border-radius:12px;background:var(--pn2);border:2px solid var(--ink)"><span style="display:flex;width:56px;justify-content:center;font-size:40px">${ICO(x[0],52)}</span><div style="flex:1"><div style="font-size:20px">${x[1]}</div><div style="font-size:14px;color:var(--sub)">이번 주 남은 ${x[3]-(ARB[i]||0)} / ${x[3]}</div></div><button class="btn y sm${ARP>=x[2]&&(ARB[i]||0)<x[3]?'':' off'}" onclick="arBuy(${i})"><img class="ic" src="img/ui/rank_badge.webp" alt=""> ${x[2]}</button></div>`).join('')+'<div style="font-size:14px;color:var(--sub);text-align:center;margin-top:4px">신화·태초 별 재료는 여기서만 얻어요</div>'};
 function arBuy(i){const x=ASH[i];ARB[i]=(ARB[i]||0)+1;ARP-=x[2];INV[x[4]]+=x[4]==='hg'?3:1;gain([[x[0],x[1].replace(' ×3',''),x[4]==='hg'?3:1]]);R.arena()}
 
+/* ===== 튜토리얼 (제안 시안) ===== */
+const TUT={on:false,step:0,name:'',hp:1};
+const TMARU=['mf','mw','mg','ma','mr','me'];
+const TSTORY=[
+ {bg:'#120d1c',h:0,t:'세상에 검은 파동이 퍼지고 있어요. 흑월거신이 깨어난 뒤로, 파동에 닿은 아니마들은 힘이 흐려지고 사나워졌죠.'},
+ {bg:'#1b2a3a url(img/ui/tut_bg1.webp) center/cover',h:0,maru:1,t:'여기는 아니마 랩. 오염을 걷어 내는 연구소예요. 오늘은 새 연구소장님이 오시는 날! 연구소를 지키는 마루 형제들이 마중을 나왔어요.'},
+ {bg:'#2a1030 url(img/ui/tut_bg2.webp) center/cover',h:0,maru:2,t:'그런데 그 순간, 큰 파동이 연구소를 덮쳤어요. 형제들이 몸으로 막아 냈지만… 충격으로 뿔뿔이 흩어지고 말았어요.'},
+ {bg:'#16202c',h:4,t:'으앗… 다, 다들 어디 갔지? 아! 연구소장님이시죠? 저는 금 간 혼정에서 반쯤 깨어난 조수 혼이예요.'},
+ {bg:'#16202c',h:2,t:'걱정 마세요. 아니마 둘의 에너지를 합치면 오염은 타 버리고 맑은 결정, 혼정이 남아요. 그게 바로 믹스! 같이 형제들을 되찾아요.'}];
+const TSTEP=[
+ {to:'hatch',h:2,t:'연구소에 혼정이 하나 남아 있어요. 먼저 <b>혼정</b>을 눌러 공명실로 가 볼까요?',in:'공명대에 놓인 혼정을 눌러 깨워 보세요. 다 봤으면 저를 눌러 주세요!'},
+ {to:'gacha',h:3,t:'어? 형제의 기척이 느껴져요! <b>뽑기</b>로 가요. 다이아는 제가 챙겨 놨어요.',in:'<b>10회 뽑기</b>를 눌러요. 형제 한 마리가 꼭 돌아와요! 카드는 눌러서 재능, 성격 순서로 열어요.',pre:()=>{INV.dia=Math.max(INV.dia,1500);cur();window.TUTG=TMARU[Math.floor(Math.random()*6)]}},
+ {to:'mix',h:2,t:'이제 연구소의 핵심, <b>아니마 믹스</b>예요. 둘을 합쳐 오염을 태워요.',in:'일반 아니마 둘을 넣고 조합해 보세요. 재료 둘은 사라지고 혼정이 태어나요.'},
+ {to:'team',h:1,t:'돌아온 형제와 함께 싸울 차례예요. <b>편성</b>에서 탐사대를 짜요.',in:'아니마를 집어서 원하는 칸에 끌어다 놓아요.'},
+ {to:'adv',h:2,t:'준비 끝! <b>탐사</b>로 나가서 흩어진 형제들의 흔적을 찾아요.',in:'지도에서 첫 구역을 골라 출발해요. 필살기는 카드를 끌어서 조준할 수 있어요.'}];
+function tutEl(){let e=$('tut');if(!e){e=document.createElement('div');e.id='tut';$('stage').appendChild(e)}return e}
+function tutStart(){TUT.on=true;TUT.step=-1;const e=tutEl();e.className='tfull';
+ e.innerHTML=`<div class="tnick"><img src="img/ui/helper_1.webp" alt=""><div class="th1">아니마 랩에 오신 걸 환영해요</div><div class="sb">연구소장님의 이름을 알려 주세요</div><input id="tnk" maxlength="8" placeholder="이름 (8자까지)" autocomplete="off"><button class="btn y" onclick="tutNick()">확인</button><button class="tskip" onclick="tutEnd(1)">건너뛰기</button></div>`}
+function tutNick(){const v=($('tnk').value||'').trim()||'연구소장';TUT.name=v;try{localStorage.setItem('al_nick',v)}catch(e){}tutProf();TUT.sl=0;tutSlide()}
+function tutProf(){const b=document.querySelector('#prof b');if(b){const sp=document.createElement('span');sp.style.color='#cfe0df';sp.textContent=' 연구소장 Lv.1';b.textContent=TUT.name;b.appendChild(sp)}}
+function tutSlide(){const s=TSTORY[TUT.sl],e=tutEl();if(!s){tutGuide(0);return}e.className='tfull';
+ const maru=s.maru?`<div class="tmr${s.maru===2?' sc':''}">${TMARU.map((x,i)=>`<img src="img/std/c_${x}.webp" style="--i:${i}" alt="">`).join('')}</div>${s.maru===2?'<div class="twave"></div>':''}`:'';
+ e.innerHTML=`<div class="tsl" style="background:${s.bg}" onclick="TUT.sl++;tutSlide()">${maru}<div class="tdl">${s.h?`<img class="th" src="img/ui/helper_${s.h}.webp" alt="">`:''}<div class="tbx"><div class="tn">${s.h?'혼이':'이야기'}</div><div class="tt"></div><div class="tnx">눌러서 계속 ▶</div></div></div><button class="tskip" onclick="event.stopPropagation();tutGuide(0)">건너뛰기</button></div>`;
+ e.querySelector('.tt').textContent=s.t}
+function tutGuide(i){TUT.step=i;TUT.in=false;const s=TSTEP[i];if(!s){tutEnd();return}if(CUR!=='main')go('main');if(s.pre)s.pre();tutBubble(s.t,s.h,`[onclick*="go('${s.to}')"]`)}
+function tutBubble(html,h,sel,next){const e=tutEl();e.className='tgd';const st=$('stage').getBoundingClientRect(),k=st.width/1280;let ring='';
+ if(sel){const t=[...document.querySelectorAll('#s-main '+sel)].find(x=>x.offsetParent);if(t){const r=t.getBoundingClientRect();const x=(r.left-st.left)/k,y=(r.top-st.top)/k,w=r.width/k,hh=r.height/k;ring=`<div class="tring" style="left:${x-8}px;top:${y-8}px;width:${w+16}px;height:${hh+16}px"></div><div class="tfin" style="left:${x+w/2-22}px;top:${y+hh-6}px">👆</div>`}}
+ e.innerHTML=`${ring}<div class="tgbx${next?' nx':''}" ${next?'onclick="tutNext()"':''}><img class="th" src="img/ui/helper_${h||1}.webp" alt=""><div class="tbx"><div class="tn">혼이 <span>${TUT.step+1} / ${TSTEP.length}</span></div><div class="tt">${html}</div>${next?'<div class="tnx">저를 누르면 다음으로 ▶</div>':''}</div></div><button class="tskip g" onclick="tutEnd(1)">안내 끄기</button>`}
+function tutNext(){tutGuide(TUT.step+1)}
+function tutEnd(skip){TUT.on=false;window.TUTG=null;const e=tutEl();if(skip){e.className='';e.innerHTML='';return}if(CUR!=='main')go('main');e.className='tfull';
+ e.innerHTML=`<div class="tnick"><img src="img/ui/helper_3.webp" alt=""><div class="th1">안내 끝! 정식 연구소장 등록</div><div class="sb">이제부터는 왼쪽 위 <b>연구 임무</b>가 길을 알려 줘요.<br>흩어진 형제는 다섯. 탐사에서 흔적을 찾아봐요!</div><button class="btn y" onclick="tutEnd(1)">연구 시작</button></div>`}
+const _go=go;go=function(s){_go(s);if(TUT.on&&TUT.step>=0&&!TUT.in){const st=TSTEP[TUT.step];if(st&&s===st.to){TUT.in=true;tutBubble(st.in,1,null,true)}}};
 /* ===== 시작 ===== */
 loadAtl().then(()=>Promise.all(SP.filter(s=>s.img).map(s=>loadImg(s.img)))).then(()=>R.main());
 R.main();
