@@ -581,7 +581,7 @@ button.hx:hover{transform:scale(1.06);z-index:2}
       <button class="tl" onclick="go('bag')"><img src="img/ui/lab_inventory.webp" alt="">가방</button>
       <button class="tl" onclick="go('lab')"><img src="img/ui/lab_facilities.webp" alt=""><span class="bd" id="labBd">!</span>연구동</button>
       <button class="tl" onclick="go('gacha')"><img src="img/ui/lab_gacha.webp" alt="">뽑기</button>
-      <button class="tl" onclick="go('arena')"><img src="img/ui/lab_arena.webp" alt="">결투장</button>
+      <button class="tl" onclick="openChal()"><img src="img/ui/lab_arena.webp" alt="">도전</button>
       <button class="tl" onclick="go('dex')"><img src="img/ui/lab_codex.webp" alt="">도감</button>
       <button class="tl" onclick="toast('상점 (시안 준비 중)')"><img src="img/ui/lab_shop.webp" alt="">상점</button>
     </div>
@@ -591,7 +591,7 @@ button.hx:hover{transform:scale(1.06);z-index:2}
 <!-- 믹스 -->
 <section class="scr" id="s-mix">
   <div class="bgb" style="background-image:url(img/bl_field.webp)"></div>
-  <div class="top"><button class="back" onclick="go('main')">◀</button><span class="ttl">아니마 믹스</span><div class="sp"></div><div class="cur">보유 아니마 <b id="mxOwn"></b></div><div class="cur"><img class="ic" src="img/ui/cur_hourglass.webp" alt=""><b id="mxH"></b></div></div>
+  <div class="top"><button class="back" onclick="go('main')">◀</button><span class="ttl">아니마 믹스</span><div class="sp"></div><div id="geneR" style="margin-right:10px"></div><div class="cur">보유 아니마 <b id="mxOwn"></b></div><div class="cur"><img class="ic" src="img/ui/cur_hourglass.webp" alt=""><b id="mxH"></b></div></div>
   <div class="pn" style="position:absolute;left:18px;top:76px;width:620px;height:630px">
     <div class="hd pu">섞을 재료 <small>최대 5쌍 · 두 마리는 사라져요</small></div>
     <div id="pairs" style="display:flex;flex-direction:column;gap:2px;padding:8px 10px 0"></div>
@@ -747,6 +747,27 @@ function go(s){if(s==='mix'&&CUR!=='mix'&&typeof PAIRS!=='undefined'){PAIRS=PAIR
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;stage.appendChild(d);setTimeout(()=>d.remove(),2000)}
 function flash(){const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
 function closeOv(){$('ov').classList.remove('on');$('ov').innerHTML='';if(R[CUR])R[CUR]()}
+function geneUI(){const e=$('geneR');if(!e)return;const g=INV.gene||0,full=g>=10,b=INV.gbon||'';
+  e.innerHTML=`<button class="btn sm" style="height:40px;padding:0 12px;font-size:15px;white-space:nowrap;${full?'border-color:#5ff0d0;box-shadow:0 0 10px #5ff0d066':''}" onclick="genePick()" title="믹스할 때마다 쌓여요(실패해도)">🧬 유전 데이터 <b style="color:${full?'#5ff0d0':'#fff'}">${Math.min(g,99)}</b>/10${b?` · <span style="color:#ffd36a">${b==='tal'?'재능 하한':'속성 계승'}</span>`:''}</button>`}
+function genePick(){const g=INV.gene||0,ov=$('ov');
+  ov.innerHTML=`<div class="pn modal pop" style="width:720px"><div class="hd">유전 데이터</div>
+  <div style="padding:16px 22px;font-size:18px;line-height:1.5;text-align:left">지금 <b style="color:#5ff0d0">${g}</b> / 10 — 10을 모으면 다음 믹스 1쌍에 보정을 하나 걸 수 있어요. 높은 등급이 나올 확률은 바뀌지 않아요.
+  <div class="row" style="gap:12px;margin-top:14px">
+   <button class="btn${g<10?' off':' g'}" style="flex:1;height:96px;font-size:19px;flex-direction:column" onclick="geneSet('tal')">재능 하한 ↑<small style="font-size:14px;opacity:.85">이번 결과는 '무난' 아래로 안 나와요</small></button>
+   <button class="btn${g<10?' off':' g'}" style="flex:1;height:96px;font-size:19px;flex-direction:column" onclick="geneSet('el')">속성 계승<small style="font-size:14px;opacity:.85">등급이 올라도 부모 속성 중 하나로</small></button>
+  </div>${INV.gbon?`<div style="margin-top:12px;text-align:center"><button class="btn sm" onclick="geneSet('')">걸어 둔 보정 풀기</button></div>`:''}</div></div>`;ov.classList.add('on')}
+function geneSet(b){if(b&&(INV.gene||0)<10){toast('유전 데이터가 10 모여야 해요');return}INV.gbon=b;closeOv();toast(b?'다음 믹스 1쌍에 걸어 뒀어요':'보정을 풀었어요');saveGame&&saveGame()}
+const WBOSS=[{n:'용광거신',el:'불',g:'20초마다 열압 보호막 · 믹스 반응을 맞히면 보호막 50% 감소'},{n:'천뢰수문장',el:'전기',g:'15초마다 가장 몰린 세로줄에 낙뢰 · 흩어 배치'},{n:'심해포식왕',el:'물',g:'25초마다 전열 범위 공격 · 탱커+지원 공명 진형'},{n:'황혼의 셰이드',el:'어둠',g:'그림자 공명 · 3초 안 궁극기 연쇄로 정화 + 역피해'}];
+function openChal(){const d=new Date().getDay(),b=WBOSS[d%WBOSS.length],ov=$('ov');
+  const card=(t,s,btn,on,c)=>`<div style="flex:1;background:var(--pn2);border:2px solid ${c};border-radius:16px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;text-align:left"><div style="font-size:22px;color:${c}">${t}</div><div style="font-size:15px;line-height:1.45;flex:1">${s}</div><button class="btn${on?' p':' off'}" style="height:48px;font-size:18px" onclick="${on}">${btn}</button></div>`;
+  ov.innerHTML=`<div class="pn modal pop" style="width:1180px"><div class="hd">도전</div>
+  <div style="display:flex;gap:12px;padding:16px 18px 6px">
+   ${card('요일 보스',`오늘: <b style="color:${EL[b.el].c||'#fff'}">${b.n}</b> (${b.el})<br>${b.g}<br><span style="color:var(--sub)">하루 3회 · 인자·보주·특수 촉매</span>`,'준비 중','', '#ffd36a')}
+   ${card('흑월거신 레이드','주간 · 120초 · 피해량 15구간 보상<br>혼정 과부하를 믹스 반응으로 끊으면 핵 노출','레이드 시험',`location.href='raid_q.html'`,'#b993ff')}
+   ${card('연구소 결투장','다른 연구소 팀과 대결 · 14일 시즌<br>연구 점수 → 신화·태초 별 재료','입장',`closeOv();go('arena')`,'#ff7a7a')}
+   ${card('혼정 심층 연구탑','50층 · 5층마다 특수 조건<br>층 최초 보상만','준비 중','','#7fb8ff')}
+  </div>
+  <div style="margin:8px 18px 0;display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#0f2a2e,#162032);border:2px solid #5ff0d0;border-radius:16px;padding:10px 14px;text-align:left"><img src="img/arena/arena.webp" alt="" style="width:190px;height:107px;object-fit:cover;border-radius:10px"><div style="flex:1;font-size:16px;line-height:1.5"><b style="font-size:21px;color:#5ff0d0">새 전투 · 혼정 배양 아레나</b><br>줄을 지키는 전투 · 믹스 반응(3초 안 다른 속성 궁극기) · 공명 진형 · 황야곡양 가면 마수</div><button class="btn g" style="width:200px;height:56px;font-size:20px" onclick="location.href='arena.html'">전투 시험</button></div></div>`;ov.classList.add('on')}
 new MutationObserver(()=>{const h=document.querySelector('#ov .modal > .hd');if(h&&!h.querySelector('.x'))h.insertAdjacentHTML('beforeend','<button class="x" onclick="closeOv()" aria-label="닫기">✕</button>')}).observe(document.getElementById('ov'),{childList:true,subtree:true});
 function gain(l){const d=document.createElement('div');d.className='gain';d.innerHTML=l.map(x=>`<div><span style="font-size:44px;display:flex">${ICO(x[0],54)}</span><span>${x[1]}</span><b style="color:#ffd84a">+${x[2]}</b></div>`).join('');stage.appendChild(d);setTimeout(()=>d.remove(),1650)}
 const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
@@ -1046,7 +1067,7 @@ function pairPred(p){const a=byU(p[0]),b=byU(p[1]);if(!a||!b)return null;const s
   const pool=SP.filter(s=>s.gr===g&&(s.el===sa.el||s.el===sb.el)&&!(a.id===b.id&&s.id===a.id));
   const avg=Math.floor((a.tal+b.tal)/2);return{a,b,sa,sb,g,up,same,li,da,pool,avg}}
 function slotHTML(uid){const u=uid&&byU(uid);return u?`<div style="position:relative">${faceCard(u,{w:72})}</div>`:`<div class="slot" style="width:72px;height:72px">＋</div>`}
-R.mix=()=>{cur();$('mxOwn').textContent=U.length;
+R.mix=()=>{cur();$('mxOwn').textContent=U.length;geneUI();
   $('pairs').innerHTML=PAIRS.map((p,i)=>{const r=pairPred(p);return `<div class="pair${i===PSEL?' on':''}" data-i="${i}"><span style="font-size:22px;width:22px;color:var(--sub)">${i+1}</span>${slotHTML(p[0])}<span style="font-size:24px">＋</span>${slotHTML(p[1])}<span style="font-size:24px">▶</span><div style="flex:1;font-size:15px;line-height:1.45">${r?`<div><span class="r${r.g}">${GRN[r.g]}</span> ${r.same}%${r.up?` · <span class="r${r.g+1}">${GRN[r.g+1]}</span> ${r.up}%`:''}</div><div style="color:var(--sub)">${r.sa.el===r.sb.el?EL[r.sa.el].e+' '+r.sa.el+' 확정':EL[r.sa.el].e+' '+r.sa.el+' / '+EL[r.sb.el].e+' '+r.sb.el+' 반반'}${r.a.id===r.b.id?' · 같은 종 제외':''}</div>`:`<span style="color:var(--sub)">${p[0]||p[1]?'같은 등급 하나 더':'비어 있음'}</span>`}</div></div>`}).join('');
   $('pairs').querySelectorAll('.pair').forEach(e=>e.onclick=ev=>{const i=+e.dataset.i;const fc=ev.target.closest('.fc');if(fc){const uid=+fc.dataset.u;const p=PAIRS[i];p[p.indexOf(uid)]=null}PSEL=i;R.mix()});
   $('catT').innerHTML=[['없음',''],['보급형',INV.inhB],['정품',INV.inh]].map((c,i)=>`<button class="tab${CAT===i?' on':''}" data-c="${i}">${i?ICO(i===1?'@item_inherit_basic':'@item_inherit',26)+' ':''}${c[0]}${i?' ×'+c[1]:''}</button>`).join('')+'<span style="font-size:13px;color:var(--sub);margin-left:4px">쌍마다 1개</span>';
@@ -1095,9 +1116,12 @@ function mixOne(r){const g=r.g;let up=Math.random()*100<r.up,rg=up?g+1:g,el;
   if(!up)el=pick([r.sa.el,r.sb.el]);else{const w=[];EL6.forEach(e=>{w.push(e);if(e===r.sa.el||e===r.sb.el){w.push(e,e)}});el=pick(w)}
   if(rg>=3){const p=Math.random()*100;if(p<r.li)el='빛';else if(p<r.li+r.da)el='어둠'}
   let pool=SP.filter(s=>s.gr===rg&&s.el===el&&!(r.a.id===r.b.id&&s.id===r.a.id));if(!pool.length)pool=SP.filter(s=>s.gr===rg&&!(r.a.id===r.b.id&&s.id===r.a.id));
-  const s=pick(pool);let floor=-1;if(!up&&CAT){const k=CAT===1?'inhB':'inh';if(INV[k]>0){INV[k]--;floor=Math.max(0,r.avg-(CAT===1?1:0))}}
+  let s=pick(pool);let floor=-1;if(!up&&CAT){const k=CAT===1?'inhB':'inh';if(INV[k]>0){INV[k]--;floor=Math.max(0,r.avg-(CAT===1?1:0))}}
+  if(INV.gbon&&(INV.gene||0)>=10){const b=INV.gbon;INV.gbon='';INV.gene-=10;
+    if(b==='tal')floor=Math.max(floor,2);
+    if(b==='el'&&el!==r.sa.el&&el!==r.sb.el){const pe=pick([r.sa.el,r.sb.el]);const pp=SP.filter(x=>x.gr===rg&&x.el===pe&&!(r.a.id===r.b.id&&x.id===r.a.id));if(pp.length)s=pick(pp)}}
   return{s,up,floor}}
-function doMix(){const ps=PAIRS.filter(p=>p[0]&&p[1]);if(!ps.length)return;const res=[];
+function doMix(){const ps=PAIRS.filter(p=>p[0]&&p[1]);if(!ps.length)return;const res=[];INV.gene=Math.min(99,(INV.gene||0)+ps.length);
   ps.forEach(p=>{const r=pairPred(p);const o=mixOne(r);const pf=[p[0],p[1]].map(uid=>faceURL(S(byU(uid))));[p[0],p[1]].forEach(uid=>{const k=U.findIndex(x=>x.u===uid);U.splice(k,1);ROOMS.forEach(r=>{if(r.w)r.w=r.w.map(x=>x===uid?null:x)})});const h=addHJ(o.s.id,{floor:o.floor});h.up=o.up;h.pf=pf;res.push(h)});
   PAIRS=PAIRS.map(()=>[null,null]);PSEL=0;
   const ov=$('ov');ov.innerHTML=`<div style="display:flex;gap:30px;align-items:flex-end;min-height:330px" id="mxR">${res.map((h,i)=>`<div class="mxs" id="mr${i}" style="--gc:${GRB[h.gr]}"><div class="mxst"><img class="mxp l" src="${h.pf[0]}" alt=""><img class="mxp r" src="${h.pf[1]}" alt=""><i class="mxsw"></i><i class="mxbm"></i><div class="mxh">${hjHTML(h,150)}</div></div><div class="mxn" style="color:#fff;font-size:20px;margin-top:6px"><div style="height:34px">${GIMG(h.gr,30)}</div><div class="mxnm">${SPI(h.id).n}</div><div style="font-size:16px;color:#cfe6e4">${EL[h.el].e} ${h.el} · ${SPI(h.id).role}</div>${h.up?'<div class="mxup">▲ 등급 상승!</div>':''}${h.floor>=0?`<div style="font-size:15px;color:#cfe6e4">재능 ${TAL[h.floor]} 이상</div>`:''}</div></div>`).join('')}</div><div style="color:#fff;font-size:24px;margin-top:16px" id="mt">두 영혼이 섞이는 중…</div>`;ov.classList.add('on');
