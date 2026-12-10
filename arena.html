@@ -72,7 +72,16 @@ function pick(u){const f=alive(1-u.team);if(!f.length)return null;
  if(u.team===1&&summon&&!summon.dead&&summon.taunt>0)return summon;
  if(u.ty==='암살'){const back=f.filter(o=>!isMelee(o)&&o!==summon);if(back.length)return back.sort((a,b)=>a.hpv-b.hpv)[0]}
  let b=null,bs=1e9;for(const o of f){const s=Math.abs(o.v-u.v)*(isMelee(u)?2.2:.4)+Math.abs(o.u-u.u)*(isMelee(u)?1:.3)+(o.c||0)*(isMelee(u)?40:0)-(o.ty==='탱커'&&Math.abs(o.v-u.v)<130?30:0)+(isMelee(u)?U.filter(x=>!x.dead&&x.team===u.team&&x!==u&&x.tg===o&&isMelee(x)).length*45:0);if(s<bs){bs=s;b=o}}return b}
-function slot(u){const r=slot0(u);const o={u:r.u,v:r.v};keepIn(o);return o}
+const SEP=62;function gap(a,b){const p=P(a.u,a.v),q=P(b.u,b.v);return Math.hypot(p.x-q.x,(p.y-q.y)*1.6)}
+function occ(u,pt){for(const o of U){if(o===u||o.dead)continue;if(gap(o,pt)<SEP)return true;if(o.sl&&o.sl.tg===o.tg&&isMelee(o)&&gap(o.sl,pt)<SEP)return true}return false}
+const CAND=[[66,0],[58,76],[58,-76],[20,110],[20,-110],[-34,104],[-34,-104],[120,40],[120,-40],[150,0]];
+function slot(u){if(u===summon||!isMelee(u)){const r=slot0(u),o={u:r.u,v:r.v};keepIn(o);return o}
+ const tg=u.tg;if(!tg||tg.dead){const r=slot0(u),o={u:r.u,v:r.v};keepIn(o);u.sl=null;return o}
+ const s=u.team?-1:1,back=u.ty==='암살'&&!isMelee(tg)?-1:1;
+ if(u.sl&&u.sl.tg===tg&&Math.abs(u.sl.bu-tg.u)<20&&Math.abs(u.sl.bv-tg.v)<20&&!occ(u,u.sl))return u.sl;
+ let best=null;for(const c of CAND){const o={u:tg.u-s*back*c[0],v:tg.v+c[1]};keepIn(o);if(!occ(u,o)){best=o;break}}
+ if(!best){best={u:tg.u-s*back*56,v:tg.v};keepIn(best)}
+ best.tg=tg;best.bu=tg.u;best.bv=tg.v;u.sl=best;return best}
 function slot0(u){const s=u.team?-1:1;
  if(u===summon)return{u:u.su,v:u.sv};
  if(!isMelee(u))return{u:u.u0,v:u.v0};
@@ -94,7 +103,9 @@ function act(u,dt){
  const sl=slot(u);const du=sl.u-u.u,dv=sl.v-u.v,dd=Math.hypot(du,dv);
  const dist=Math.hypot(t.u-u.u,t.v-u.v);
  u.face=(t.u-u.u)>=0?1:-1;
- if(dd>4&&!(isMelee(u)&&dist<=u.rng&&dd<40)){const sp=(u===summon?130:u.ty==='암살'&&!u.jumped?420:150)*dt*(hasS(u,'둔화')?.6:1);const k=Math.min(1,sp/dd);u.u+=du*k;u.v+=dv*k;keepIn(u);u.walk=(u.walk||0)+dt*11;return}
+ if(dd>4&&!(isMelee(u)&&dist<=u.rng&&dd<40)){const sp=(u===summon?130:u.ty==='암살'&&!u.jumped?420:150)*dt*(hasS(u,'둔화')?.6:1);const k=Math.min(1,sp/dd);const ou=u.u,ov=u.v;let moved=false;
+  for(const [a,b] of [[du,dv],[du*.7-dv*.7,dv*.7+du*.7],[du*.7+dv*.7,dv*.7-du*.7],[-dv,du],[dv,-du]]){u.u=ou+a*k;u.v=ov+b*k;keepIn(u);if(!U.some(o=>o!==u&&!o.dead&&gap(o,u)<SEP-4&&gap(o,u)<gap(o,{u:ou,v:ov}))){moved=true;break}}
+  if(!moved){u.u=ou;u.v=ov}u.walk=(u.walk||0)+dt*11;return}
  u.walk=0;if(dist>u.rng)return;if(u.ty==='암살'&&!u.jumped){u.jumped=1;SPR('hit',ELR[u.el],u.u,u.v,u.h*.5,220,.35);skName(u,'기습')}
  if(u.sk){u.skT-=dt;if(u.skT<=0){u.skT=u.sk.cd;u.pose=.4;u.lung=1;skName(u,u.sk.n);u.sk.f(u,t);if(u.ult)u.gauge=Math.min(100,u.gauge+10);u.cdT=Math.max(u.cdT,.5);return}}
  u.cdT-=dt*u.spdM*(hasS(u,'둔화')?.7:1);if(u.cdT>0)return;u.cdT=u.cd;u.pose=.26;u.lung=1;if(u.ult)u.gauge=Math.min(100,u.gauge+4);
@@ -112,7 +123,7 @@ function summonEnd(s,killed){if(s.dead)return;s.dead=1;summon=null;FX.push({k:'r
  alive(1).forEach(e=>{if(e.tauntBy===s)e.tauntT=0;hurt(e,4800*1.4,'#bff7ec',1)});banner={t:0,s:'가면이 깨짐',d:killed?'시선을 모두 끌어 버티다 쓰러지며, 깨진 가면의 바람이 적 전체를 벰':'소환이 끝나며 남은 바람이 적 전체를 벰',col:'#7fe8ff'};setTimeout(()=>{U=U.filter(x=>x!==s)},900)}
 function ultFire(a){if(!a||a.dead||a.gauge<100||cut||(a.k==='az'&&summon))return;a.gauge=0;cut={a,t:0}}
 function ultLand(a){
- if(a.k==='az'){const ef=alive(1);const cu=-10,cvv=0;
+ if(a.k==='az'){const ef=alive(1);let cu=-10,cvv=0;{const cs=[[-10,0],[-10,70],[-10,-70],[-60,35],[-60,-35],[-60,105],[-60,-105],[-110,0],[30,120],[30,-120]];for(const c of cs){const o={u:c[0],v:c[1]};if(!occ(null,o)){cu=c[0];cvv=c[1];break}}}
   if(summon){summon.life=0}
   const s=mk({k:'sm',n:'가면 마수',el:'바람',ty:'근접',c:0,r:1,h:88,rng:110,cd:1.1,atk:4800*.7,hp:2.3e5,one:1},0);
   s.I=s.A=L('sm_sad');s.u=s.su=cu;s.v=s.sv=cvv;s.life=18;s.rise=0;s.state='슬픔';s.st=0;s.vani=0;s.taunt=99;summon=s;addS(s,'경감',4);
